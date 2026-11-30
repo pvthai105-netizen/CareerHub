@@ -147,3 +147,15 @@ Trong trường hợp dịch vụ Cloud gặp sự cố hoặc hết băng thôn
 5. **Truy cập hệ thống:**
    - Giao diện: `http://127.0.0.1:8000`
    - Tài liệu API (Swagger UI): `http://127.0.0.1:8000/docs`
+
+## Các chức năng AI CareerHub
+
+Phần AI dành cho tài khoản sinh viên gồm ba công cụ:
+
+- **Trò chuyện nghề nghiệp:** hỏi đáp về CV, kỹ năng, thực tập, phỏng vấn và kế hoạch tìm việc.
+- **Tìm việc bằng AI:** mô tả nhu cầu bằng câu tự nhiên để nhận tối đa 10 tin đang tuyển có điểm phù hợp và lý do.
+- **Phân tích CV:** nhận đánh giá CV PDF/DOCX, tối đa 5 MB, gồm tóm tắt, điểm tổng quan, điểm mạnh, điểm cần cải thiện và gợi ý.
+
+Chat và phân tích CV cần `GEMINI_API_KEY` trong `backend/.env`. Tìm việc có thể chuyển sang phân tích từ khóa khi Gemini không khả dụng. PDF scan dạng ảnh chưa được hỗ trợ OCR. AI có thể mắc sai sót; hãy kiểm chứng thông tin trước khi áp dụng.
+
+Xem [hướng dẫn sử dụng](docs/AI_MODULES_USER_GUIDE.md), [kịch bản demo và quay dự phòng](docs/AI_DEMO_SCRIPT.md), và [prompt thiết kế slide](docs/AI_SLIDE_DESIGN_PROMPT.md).
