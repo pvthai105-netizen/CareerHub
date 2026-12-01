@@ -114,6 +114,9 @@ const Dashboard = {
 
   // Setup common logout handler
   setupLogout() {
+    if (document.body.classList.contains("emp-body") || document.getElementById("empSidebar")) {
+      return;
+    }
     const logoutBtn = document.getElementById("btnLogout");
     if (logoutBtn) {
       logoutBtn.addEventListener("click", () => {

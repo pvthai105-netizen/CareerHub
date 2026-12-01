@@ -9,12 +9,25 @@ const API_PREFIX = "/api"; // ← đã thêm cơ chế xử lý tiền tố API
  * Ngược lại, tự động chèn "/api" để trùng khớp với các router FastAPI.
  */
 
+
 function buildUrl(path) {
   // Đảm bảo đường dẫn luôn bắt đầu bằng /
-  const cleanPath = path.startsWith('/') ? path : '/' + path;
-  // Backend không sử dụng tiền tố /api, trả về đường dẫn sạch
-  return cleanPath;
+  const cleanPath = path.startsWith("/") ? path : "/" + path;
+
+  // Nếu đường dẫn đã có /api thì giữ nguyên
+  if (cleanPath === API_PREFIX || cleanPath.startsWith(API_PREFIX + "/")) {
+    return cleanPath;
+  }
+
+  // Các API /user giữ nguyên theo cấu hình route riêng
+  if (cleanPath === "/user" || cleanPath.startsWith("/user/")) {
+    return cleanPath;
+  }
+
+  // Các API còn lại tự động thêm /api
+  return API_PREFIX + cleanPath;
 }
+
 
 
 const TOKEN_KEY = "careerhub_token";

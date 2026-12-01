@@ -3,86 +3,241 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Quản lý ứng viên - CareerHub</title>
+    <title>Quản lý ứng viên – CareerHub</title>
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/employer_applications.css" />
+    <link rel="stylesheet" href="css/employer_layout.css" />
   </head>
-  <body>
-    <header class="site-header">
-      <div class="container site-navbar">
-        <a href="home.html" class="brand-logo" title="CareerHub">
-          <img src="logoCHT-Photoroom.png" alt="CareerHub Logo" />
-        </a>
-        <ul class="nav-menu">
-          <li><a href="job_post.html" class="nav-link">Tin tuyển dụng</a></li>
-          <li><a href="employer_applications.html" class="nav-link active" aria-current="page">Ứng viên</a></li>
-          <li><a href="employer_profile.html" class="nav-link">Hồ sơ công ty</a></li>
-        </ul>
-        <div class="nav-actions"></div>
-      </div>
-    </header>
+  <body class="emp-body">
+    <div class="emp-layout">
+      <!-- Mobile Drawer Overlay -->
+      <div class="emp-overlay" id="empOverlay" aria-hidden="true"></div>
 
-    <main class="container employer-applications-page">
-      <section class="applications-heading">
-        <div>
-          <p class="eyebrow">KHÔNG GIAN NHÀ TUYỂN DỤNG</p>
-          <h1>Quản lý ứng viên</h1>
-          <p class="page-intro">Xem hồ sơ và cập nhật tiến trình tuyển dụng theo từng tin của bạn.</p>
-        </div>
-        <a class="heading-link" href="job_post.html">Quản lý tin tuyển dụng <span aria-hidden="true">↗</span></a>
-      </section>
+      <!-- Unified Left Sidebar (240px) -->
+      <aside class="emp-sidebar" id="empSidebar" aria-label="Điều hướng nhà tuyển dụng">
+        <div class="emp-sidebar-top">
+          <a href="home.html" class="emp-brand-logo" title="CareerHub">
+            <img src="logoCHT-Photoroom.png" alt="CareerHub Logo" />
+          </a>
 
-      <section class="applicants-panel" aria-labelledby="applicants-title">
-        <div class="panel-heading">
-          <div>
-            <p class="eyebrow">HỒ SƠ ỨNG TUYỂN</p>
-            <h2 id="applicants-title">Ứng viên theo tin tuyển dụng</h2>
+          <div class="emp-company-section">
+            <div class="emp-sidebar-label">NHÀ TUYỂN DỤNG</div>
+            <div class="emp-company-card">
+              <span class="emp-company-name" id="employerCompanyName">LUMINA STUDIO</span>
+              <span class="emp-company-role">Tài khoản doanh nghiệp</span>
+            </div>
           </div>
-          <span id="applicant-count" class="applicant-count">— ứng viên</span>
+
+          <nav class="emp-nav" aria-label="Menu quản lý nhà tuyển dụng">
+            <ul class="emp-nav-menu">
+              <li class="emp-nav-item">
+                <a href="employer_dashboard.html">
+                  <span class="emp-nav-num">01</span>
+                  <svg class="emp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                  </svg>
+                  <span class="emp-nav-text">Tổng quan</span>
+                </a>
+              </li>
+              <li class="emp-nav-item">
+                <a href="job_post.html">
+                  <span class="emp-nav-num">02</span>
+                  <svg class="emp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                  </svg>
+                  <span class="emp-nav-text">Tin tuyển dụng</span>
+                </a>
+              </li>
+              <li class="emp-nav-item active">
+                <a href="employer_applications.html" aria-current="page">
+                  <span class="emp-nav-num">03</span>
+                  <svg class="emp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                  <span class="emp-nav-text">Ứng viên</span>
+                </a>
+              </li>
+              <li class="emp-nav-item">
+                <a href="employer_profile.html">
+                  <span class="emp-nav-num">04</span>
+                  <svg class="emp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 21h18"></path>
+                    <path d="M5 21V7l8-4v18"></path>
+                    <path d="M19 21V11l-6-4"></path>
+                    <path d="M9 9v.01"></path>
+                    <path d="M9 12v.01"></path>
+                    <path d="M9 15v.01"></path>
+                    <path d="M9 18v.01"></path>
+                  </svg>
+                  <span class="emp-nav-text">Hồ sơ công ty</span>
+                </a>
+              </li>
+              <li class="emp-nav-item">
+                <a href="chat.html">
+                  <span class="emp-nav-num">05</span>
+                  <svg class="emp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                  <span class="emp-nav-text">Trợ lý AI</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
         </div>
 
-        <div class="applicant-filters">
-          <label class="filter-field" for="job-select">
-            <span>Tin tuyển dụng</span>
-            <select id="job-select" class="form-select" disabled>
-              <option value="">Đang tải tin tuyển dụng...</option>
-            </select>
-          </label>
-          <label class="filter-field" for="status-filter">
-            <span>Trạng thái</span>
-            <select id="status-filter" class="form-select" disabled>
-              <option value="">Tất cả trạng thái</option>
-              <option value="pending">Chờ</option>
-              <option value="interview">Phỏng vấn</option>
-              <option value="accepted">Đã nhận</option>
-              <option value="rejected">Từ chối</option>
-              <option value="withdrawn">Đã rút</option>
-            </select>
-          </label>
+        <div class="emp-sidebar-bottom">
+          <div class="emp-promo-card">
+            <strong>Cùng tuyển đúng người</strong>
+            <p>Mẹo viết tin tuyển dụng thu hút ứng viên phù hợp.</p>
+          </div>
+          <button type="button" class="emp-logout-btn" id="btnLogout">
+            <span>Đăng xuất</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
         </div>
+      </aside>
 
-        <p id="applicants-feedback" class="applicants-feedback" role="status" aria-live="polite">Đang tải dữ liệu...</p>
-        <div id="applicants-table-wrap" class="applicants-table-wrap" hidden>
-          <table class="applicants-table">
-            <thead>
-              <tr>
-                <th scope="col">ỨNG VIÊN</th>
-                <th scope="col">NGÀY ỨNG TUYỂN</th>
-                <th scope="col">THƯ GIỚI THIỆU</th>
-                <th scope="col">CV</th>
-                <th scope="col">TRẠNG THÁI</th>
-                <th scope="col">CẬP NHẬT</th>
-              </tr>
-            </thead>
-            <tbody id="applicants-list"></tbody>
-          </table>
-        </div>
-      </section>
-      <p class="page-footnote">Chỉ chủ tin tuyển dụng mới có thể xem và xử lý hồ sơ ứng tuyển.</p>
-    </main>
+      <!-- Main Area -->
+      <div class="emp-main">
+        <!-- Unified Topbar Header -->
+        <header class="emp-topbar">
+          <div class="emp-topbar-left">
+            <button type="button" class="emp-hamburger-btn" id="empHamburger" aria-label="Mở menu" aria-expanded="false" aria-controls="empSidebar">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+            <div class="emp-topbar-breadcrumb" aria-label="Điều hướng trang">
+              <span>Không gian tuyển dụng</span>
+              <span class="sep" aria-hidden="true">/</span>
+              <span class="current">Ứng viên</span>
+            </div>
+          </div>
+
+          <div class="emp-topbar-actions dash-topbar-actions">
+            <button type="button" class="dash-icon-btn emp-notif-btn" id="empNotifFallbackBtn" title="Thông báo" aria-label="Thông báo" aria-haspopup="dialog" aria-expanded="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M10 21h4"></path>
+                <path d="M13.7 21a2 2 0 0 1-3.4 0"></path>
+              </svg>
+              <span class="emp-notif-label">Thông báo</span>
+              <span class="badge-dot" aria-hidden="true"></span>
+            </button>
+
+            <div class="emp-user-menu" id="empUserMenu">
+              <button type="button" class="emp-user-chip" id="userProfileChip" aria-haspopup="menu" aria-expanded="false">
+                <span class="emp-avatar-circle" aria-hidden="true">LP</span>
+                <span class="emp-user-name" id="employerDisplayName">Lan Phương</span>
+                <svg class="emp-user-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+
+              <div class="emp-user-dropdown" id="empUserDropdown" role="menu" aria-labelledby="userProfileChip" hidden>
+                <div class="emp-dropdown-header">
+                  <div class="emp-dropdown-avatar" aria-hidden="true">LP</div>
+                  <div class="emp-dropdown-info">
+                    <strong>Lan Phương</strong>
+                    <span>LUMINA STUDIO · Tài khoản doanh nghiệp</span>
+                  </div>
+                </div>
+                <div class="emp-dropdown-divider"></div>
+                <a href="employer_dashboard.html" class="emp-dropdown-item" role="menuitem">Tổng quan</a>
+                <a href="job_post.html" class="emp-dropdown-item" role="menuitem">Tin tuyển dụng</a>
+                <a href="employer_applications.html" class="emp-dropdown-item is-current" role="menuitem">Ứng viên</a>
+                <a href="employer_profile.html" class="emp-dropdown-item" role="menuitem">Hồ sơ công ty</a>
+                <a href="chat.html" class="emp-dropdown-item" role="menuitem">Trợ lý AI</a>
+                <div class="emp-dropdown-divider"></div>
+                <button type="button" class="emp-dropdown-item emp-dropdown-logout" id="empDropdownLogout" role="menuitem">
+                  <span>Đăng xuất</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="employer-applications-page">
+          <section class="applications-heading">
+            <div>
+              <p class="eyebrow">KHÔNG GIAN NHÀ TUYỂN DỤNG</p>
+              <h1>Quản lý ứng viên</h1>
+              <p class="page-intro">Xem hồ sơ và cập nhật tiến trình tuyển dụng theo từng tin của bạn.</p>
+            </div>
+            <a class="heading-link" href="job_post.html">Quản lý tin tuyển dụng <span aria-hidden="true">↗</span></a>
+          </section>
+
+          <section class="applicants-panel" aria-labelledby="applicants-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">HỒ SƠ ỨNG TUYỂN</p>
+                <h2 id="applicants-title">Ứng viên theo tin tuyển dụng</h2>
+              </div>
+              <span id="applicant-count" class="applicant-count">— ứng viên</span>
+            </div>
+
+            <div class="applicant-filters">
+              <label class="filter-field" for="job-select">
+                <span>Tin tuyển dụng</span>
+                <select id="job-select" class="form-select" disabled>
+                  <option value="">Đang tải tin tuyển dụng...</option>
+                </select>
+              </label>
+              <label class="filter-field" for="status-filter">
+                <span>Trạng thái</span>
+                <select id="status-filter" class="form-select" disabled>
+                  <option value="">Tất cả trạng thái</option>
+                  <option value="pending">Chờ</option>
+                  <option value="interview">Phỏng vấn</option>
+                  <option value="accepted">Đã nhận</option>
+                  <option value="rejected">Từ chối</option>
+                  <option value="withdrawn">Đã rút</option>
+                </select>
+              </label>
+            </div>
+
+            <p id="applicants-feedback" class="applicants-feedback" role="status" aria-live="polite">Đang tải dữ liệu...</p>
+            <div id="applicants-table-wrap" class="applicants-table-wrap" hidden>
+              <table class="applicants-table">
+                <thead>
+                  <tr>
+                    <th scope="col">ỨNG VIÊN</th>
+                    <th scope="col">NGÀY ỨNG TUYỂN</th>
+                    <th scope="col">THƯ GIỚI THIỆU</th>
+                    <th scope="col">CV</th>
+                    <th scope="col">TRẠNG THÁI</th>
+                    <th scope="col">CẬP NHẬT</th>
+                  </tr>
+                </thead>
+                <tbody id="applicants-list"></tbody>
+              </table>
+            </div>
+          </section>
+          <p class="page-footnote">Chỉ chủ tin tuyển dụng mới có thể xem và xử lý hồ sơ ứng tuyển.</p>
+        </main>
+      </div>
+    </div>
 
     <script src="js/api.js"></script>
     <script src="js/auth-guard.js"></script>
+    <script src="js/employer_layout.js"></script>
     <script src="js/employer_applications.js"></script>
   </body>
 </html>

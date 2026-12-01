@@ -6,24 +6,26 @@
   <title>Việc Làm Của Tôi – CareerHub</title>
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/dashboard.css?v=20261120_5" />
+  <link rel="stylesheet" href="css/student_navbar.css" />
   <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
 <body class="dashboard-body">
   <!-- Top Navigation Bar (Figma [32:417]) -->
-  <header class="site-header">
-    <div class="container site-navbar">
+  <header class="site-header student-site-header">
+    <div class="container site-navbar student-site-navbar">
       <a href="home.html" class="brand-logo" title="CareerHub">
         <img src="logoCHT-Photoroom.png" alt="CareerHub Logo" />
       </a>
-      <ul class="nav-menu">
-        <li><a href="home.html" class="nav-link">Trang chủ</a></li>
-        <li><a href="home.html#jobs" class="nav-link">Tìm việc</a></li>
-        <li><a href="student_dashboard.html" class="nav-link active" aria-current="page">Việc làm của tôi</a></li>
-        <li><a href="chat.html" class="nav-link">Trợ lý AI</a></li>
-        <li><a href="profile.html" class="nav-link">Hồ sơ cá nhân</a></li>
-      </ul>
-      <div class="nav-actions">
+      <ul class="nav-menu student-nav-menu">
+          <li><a href="home.html" class="nav-link">Trang chủ</a></li>
+          <li><a href="home.html#/jobs" class="nav-link">Tìm việc</a></li>
+          <li><a href="student_dashboard.html" class="nav-link active" aria-current="page">Việc làm của tôi</a></li>
+          <li><a href="profile.html" class="nav-link">Hồ sơ cá nhân</a></li>
+          <li><a href="my_applications.html" class="nav-link">Đơn ứng tuyển</a></li>
+          <li><a href="chat.html" class="nav-link">Trợ lý AI</a></li>
+        </ul>
+      <div class="nav-actions student-nav-actions">
         <button type="button" id="btnLogout" class="btn btn-outline" style="padding: 7px 16px; font-size: 13px;">
           Đăng xuất
         </button>
