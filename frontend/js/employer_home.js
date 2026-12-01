@@ -34,12 +34,6 @@
     const user = AuthGuard.requireRoles(["employer"]);
     if (!user) return;
 
-    const btnLogout = document.getElementById("btnLogout");
-    const dropdownLogout = document.getElementById("empDropdownLogout");
-    const onLogout = () => AuthGuard.confirmLogout("login.html?logout=1");
-    btnLogout?.addEventListener("click", onLogout);
-    dropdownLogout?.addEventListener("click", onLogout);
-
     try {
       const data = await api.get("/dashboard/employer");
       const kpi = data.kpi || {};
