@@ -142,8 +142,11 @@ a {
 
 /* ===== 4. TRANG CHỦ ===== */
 .hero {
-  background: var(--soft);
-  padding: 36px 0;
+  background:
+    linear-gradient(90deg, rgba(244, 242, 250, 0.94) 0%, rgba(244, 242, 250, 0.78) 52%, rgba(244, 242, 250, 0.45) 100%),
+    url("../hero-banner.jpg") center right / cover no-repeat;
+  padding: 48px 0;
+  border-bottom: 1px solid var(--border);
 }
 
 .hero-inner {
