@@ -677,7 +677,7 @@ const Dashboard = {
               <span class="badge ${badge.class}">${badge.label}</span>
             </td>
             <td>
-              <a href="company_detail.html?id=${app.job_id || 1}" class="table-action-link" title="Xem chi tiết việc làm">
+              <a href="${app.job_id ? `home.html#/job/${app.job_id}` : "home.html#/jobs"}" class="table-action-link" title="Xem chi tiết việc làm">
                 Chi tiết <span aria-hidden="true">→</span>
               </a>
             </td>
@@ -755,7 +755,7 @@ const Dashboard = {
             </td>
             <td>
               <div style="display: flex; align-items: center; justify-content: flex-end; gap: 12px;">
-                <a href="company_detail.html?id=${item.job_id || 1}" class="table-action-link" title="Xem chi tiết việc làm">
+                <a href="${item.job_id ? `home.html#/job/${item.job_id}` : "home.html#/jobs"}" class="table-action-link" title="Xem chi tiết việc làm">
                   Chi tiết <span aria-hidden="true">→</span>
                 </a>
                 <button
@@ -1071,7 +1071,7 @@ const Dashboard = {
                   <span class="badge ${badge.class}">${badge.label}</span>
                 </td>
                 <td>
-                  <a href="company_detail.html?id=${app.job_id || 1}" class="table-action-link" title="Xem chi tiết việc làm">
+                  <a href="${app.job_id ? `home.html#/job/${app.job_id}` : "home.html#/jobs"}" class="table-action-link" title="Xem chi tiết việc làm">
                     Chi tiết <span aria-hidden="true">→</span>
                   </a>
                 </td>
@@ -1141,7 +1141,7 @@ const Dashboard = {
                 </td>
                 <td>
                   <div style="display: flex; align-items: center; justify-content: flex-end; gap: 12px;">
-                    <a href="company_detail.html?id=${item.job_id || 1}" class="table-action-link" title="Xem chi tiết việc làm">
+                    <a href="${item.job_id ? `home.html#/job/${item.job_id}` : "home.html#/jobs"}" class="table-action-link" title="Xem chi tiết việc làm">
                       Chi tiết <span aria-hidden="true">→</span>
                     </a>
                     <button
