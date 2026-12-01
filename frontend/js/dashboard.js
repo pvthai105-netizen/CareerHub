@@ -120,8 +120,12 @@ const Dashboard = {
     const logoutBtn = document.getElementById("btnLogout");
     if (logoutBtn) {
       logoutBtn.addEventListener("click", () => {
-        Auth.clear();
-        window.location.href = "login.html";
+        if (typeof AuthGuard !== "undefined" && typeof AuthGuard.confirmLogout === "function") {
+          AuthGuard.confirmLogout("login.html");
+        } else {
+          Auth.clear();
+          window.location.href = "login.html";
+        }
       });
     }
   },

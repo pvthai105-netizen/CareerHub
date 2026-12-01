@@ -28,8 +28,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnLogout = document.getElementById("btnLogout");
   if (btnLogout) {
     btnLogout.addEventListener("click", () => {
-      Auth.clear();
-      window.location.href = "login.html";
+      if (typeof AuthGuard !== "undefined" && typeof AuthGuard.confirmLogout === "function") {
+        AuthGuard.confirmLogout("login.html");
+      } else {
+        Auth.clear();
+        window.location.href = "login.html";
+      }
     });
   }
 
