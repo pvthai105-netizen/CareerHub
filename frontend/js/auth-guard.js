@@ -510,19 +510,20 @@ const AuthGuard = {
         .notification-trigger svg { width: 19px; height: 19px; flex: 0 0 auto; }
         .notification-count { position: absolute; top: -7px; right: -7px; min-width: 19px; height: 19px; padding: 0 5px; display: inline-flex; align-items: center; justify-content: center; color: #fff; background: #d94b63; border: 2px solid #fff; border-radius: 999px; font: 700 10px/1 Inter, system-ui, sans-serif; }
         .notification-count[hidden] { display: none; }
-        .notification-panel { position: absolute; z-index: 1200; top: calc(100% + 10px); right: 0; width: min(360px, calc(100vw - 32px)); max-height: min(440px, calc(100vh - 100px)); overflow: auto; color: #292642; background: #fff; border: 1px solid #e8e5f0; border-radius: 14px; box-shadow: 0 12px 36px rgba(41, 38, 66, .18); }
+        .notification-panel { position: absolute; z-index: 1200; top: calc(100% + 10px); right: 0; width: min(360px, calc(100vw - 32px)); max-height: min(440px, calc(100vh - 100px)); overflow-y: auto; overflow-x: hidden; box-sizing: border-box; white-space: normal; color: #292642; background: #fff; border: 1px solid #e8e5f0; border-radius: 14px; box-shadow: 0 12px 36px rgba(41, 38, 66, .18); }
+        .notification-panel *, .notification-panel *::before, .notification-panel *::after { box-sizing: border-box; }
         .notification-panel[hidden] { display: none; }
-        .notification-panel-header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: #fff; border-bottom: 1px solid #eeeaf5; }
-        .notification-panel-header strong { font-size: 14px; }
-        .notification-close { width: 30px; height: 30px; color: #77738b; background: transparent; border: 0; border-radius: 7px; font-size: 21px; cursor: pointer; }
+        .notification-panel-header { position: sticky; top: 0; left: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 14px 16px; background: #fff; border-bottom: 1px solid #eeeaf5; }
+        .notification-panel-header strong { font-size: 14px; color: #292642; }
+        .notification-close { width: 30px; height: 30px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; padding: 0; line-height: 1; color: #77738b; background: transparent; border: 0; border-radius: 7px; font-size: 21px; cursor: pointer; }
         .notification-close:hover { color: #292642; background: #f5f2fb; }
-        .notification-list { padding: 6px; }
-        .notification-item { width: 100%; display: block; padding: 11px 12px; color: #292642; text-align: left; background: transparent; border: 0; border-radius: 9px; cursor: pointer; }
+        .notification-list { padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+        .notification-item { width: 100%; max-width: 100%; display: block; padding: 11px 12px; color: #292642; text-align: left; white-space: normal; overflow-wrap: anywhere; word-break: break-word; background: transparent; border: 0; border-radius: 9px; cursor: pointer; }
         .notification-item:hover { background: #f8f7fc; }
         .notification-item.is-unread { background: #f3f0fb; }
-        .notification-item-title { display: block; margin-bottom: 3px; font-size: 13px; font-weight: 650; }
-        .notification-item-message { display: block; font-size: 12px; line-height: 1.5; color: #5e5a70; }
-        .notification-item-date { display: block; margin-top: 6px; color: #858197; font-size: 11px; }
+        .notification-item-title { display: block; margin-bottom: 3px; font-size: 13px; font-weight: 650; white-space: normal; overflow-wrap: anywhere; }
+        .notification-item-message { display: block; font-size: 12px; line-height: 1.5; color: #5e5a70; white-space: normal; overflow-wrap: anywhere; }
+        .notification-item-date { display: block; margin-top: 6px; color: #858197; font-size: 11px; white-space: normal; }
         .notification-empty, .notification-error { margin: 0; padding: 22px 16px; color: #77738b; text-align: center; font-size: 13px; }
         .notification-error { color: #b54755; }
         @media (max-width: 560px) { .notification-panel { right: -54px; } .notification-trigger .notification-trigger-label { display: none; } }
