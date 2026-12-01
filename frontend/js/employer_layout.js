@@ -12,9 +12,9 @@
     const topbarActions = document.querySelector(".emp-topbar-actions");
     if (topbarActions && !topbarActions.querySelector(".emp-back-home-btn")) {
       const backBtn = document.createElement("a");
-      backBtn.href = "home.html";
+      backBtn.href = "employer_home.html";
       backBtn.className = "emp-back-home-btn";
-      backBtn.title = "Quay lại trang chủ";
+      backBtn.title = "Quay lại trang chủ Nhà tuyển dụng";
       backBtn.innerHTML = `
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="19" y1="12" x2="5" y2="12"></line>
@@ -23,6 +23,24 @@
         <span>Trang chủ</span>
       `;
       topbarActions.prepend(backBtn);
+    }
+
+    // 0b. Đảm bảo menu sidebar NTD luôn có mục Trang chủ NTD
+    const empNavMenu = document.querySelector(".emp-nav-menu");
+    if (empNavMenu && !empNavMenu.querySelector('a[href="employer_home.html"]')) {
+      const homeLi = document.createElement("li");
+      homeLi.className = "emp-nav-item";
+      homeLi.innerHTML = `
+        <a href="employer_home.html">
+          <span class="emp-nav-num">00</span>
+          <svg class="emp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span class="emp-nav-text">Trang chủ</span>
+        </a>
+      `;
+      empNavMenu.prepend(homeLi);
     }
 
     // 1. Mobile Sidebar Drawer

@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Đường dẫn đến trang chủ và phần chi tiết công việc.
   // Ví dụ: job_id = 15 thì đường dẫn là home.html#/job/15.
-  const DETAIL_URL = "home.html#/job/";
+  const DETAIL_URL = "student_home.html#/job/";
 
   // Tạo đối tượng ánh xạ mã loại công việc sang tên tiếng Việt.
   // Ví dụ: INTERNSHIP sẽ hiển thị là Thực tập.

@@ -1,4 +1,20 @@
 
+// 0. PHÂN LUỒNG TRANG CHỦ THEO VAI TRÒ (Guest -> home.html, Student -> student_home.html)
+const CURRENT_HOME_FILE = window.location.pathname.split("/").pop() || "home.html";
+if (typeof AuthGuard !== "undefined") {
+  if (CURRENT_HOME_FILE === "home.html") {
+    const loggedInUser = AuthGuard.getUser();
+    if (loggedInUser) {
+      AuthGuard.redirectByRole(loggedInUser.role);
+    }
+  } else if (CURRENT_HOME_FILE === "student_home.html") {
+    const studentUser = AuthGuard.requireRoles(["student"]);
+    if (!studentUser) {
+      throw new Error("Redirecting unauthorized user");
+    }
+  }
+}
+
 // 1. CẤU HÌNH VÀ DỮ LIỆU
 const HOME_API_BASE = typeof API_BASE !== "undefined"
   ? API_BASE

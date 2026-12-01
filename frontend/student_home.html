@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trang chủ Sinh viên – Career Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="./logoCHT-Photoroom.png">
+  <link rel="stylesheet" href="./css/home.css">
+  <link rel="stylesheet" href="css/student_navbar.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER SINH VIÊN ===== -->
+  <header class="header site-header student-site-header">
+    <div class="container header-inner student-site-navbar">
+      <a href="./student_home.html" class="logo brand-logo"><img src="./logoCHT-Photoroom.png" alt="Career Hub"></a>
+      <nav class="nav student-nav-menu" aria-label="Điều hướng sinh viên">
+        <a href="./student_home.html" id="nav-home" class="active">Trang chủ</a>
+        <a href="./student_home.html#/jobs" id="nav-jobs">Tìm việc</a>
+        <a href="./student_dashboard.html" id="nav-dashboard">Việc làm của tôi</a>
+        <a href="./profile.html" id="nav-profile">Hồ sơ cá nhân</a>
+        <a href="./my_applications.html" id="nav-applications">Đơn ứng tuyển</a>
+        <a href="./chat.html" id="nav-ai">Trợ lý AI</a>
+      </nav>
+      <div class="header-buttons nav-actions student-nav-actions">
+        <a href="./login.html" class="btn btn-outline" style="text-decoration:none; display:inline-flex; align-items:center;">Đăng nhập</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== TRANG CHỦ SINH VIÊN ===== -->
+  <main id="page-home">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <span class="tag">KHÔNG GIAN SINH VIÊN · TÌM VIỆC & PHÁT TRIỂN</span>
+          <h1>Tìm cơ hội thực tập &amp;<br>việc làm phù hợp với bạn</h1>
+          <p class="muted">Khám phá tin tuyển dụng đã kiểm duyệt, theo dõi đơn ứng tuyển và nhận gợi ý nghề nghiệp từ trợ lý AI.</p>
+          <div class="search-box">
+            <input id="home-keyword" class="input" placeholder="Vị trí, kỹ năng hoặc công ty">
+            <select id="home-location" class="input location-select">
+              <option value="">Địa điểm</option>
+            </select>
+            <button id="home-search" class="btn" onclick="homeSearch()">Tìm việc ngay</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h2>LỐI TẮT<br>SINH VIÊN</h2>
+          <p><a href="./student_dashboard.html" style="color:inherit;text-decoration:none;">01&nbsp; Việc làm &amp; Hồ sơ đã lưu →</a></p>
+          <p><a href="./cv_analysis.html" style="color:inherit;text-decoration:none;">02&nbsp; Phân tích CV bằng AI →</a></p>
+          <p><a href="./ai_job_search.html" style="color:inherit;text-decoration:none;">03&nbsp; Tìm việc thông minh AI →</a></p>
+          <small><a href="./my_applications.html" style="color:inherit;text-decoration:none;">Theo dõi đơn ứng tuyển của bạn ↗</a></small>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <h2 class="section-title">Khám phá theo lĩnh vực</h2>
+      <div id="home-fields" class="grid-4"></div>
+
+      <div class="row-between">
+        <h2 class="section-title">Cơ hội mới dành cho bạn</h2>
+        <a href="#/jobs" class="link">Xem tất cả việc làm →</a>
+      </div>
+      <div id="home-jobs" class="grid-3"></div>
+
+      <div class="cta">
+        <div>
+          <h2>Muốn tăng tỷ lệ được nhận phỏng vấn?</h2>
+          <p>Dùng AI chấm điểm CV và gợi ý việc làm phù hợp với kỹ năng của bạn ngay hôm nay.</p>
+        </div>
+        <a href="./cv_analysis.html" class="btn btn-white" style="text-decoration:none; display:inline-flex; align-items:center;">Phân tích CV bằng AI</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== TRANG TÌM VIỆC ===== -->
+  <main id="page-jobs" class="container" hidden>
+    <h1 class="page-title">Tìm công việc bạn muốn gắn bó</h1>
+    <p class="muted">Cơ hội phù hợp, khởi đầu xứng đáng.</p>
+
+    <div class="search-row">
+      <input id="keyword" class="input" placeholder="Vị trí, kỹ năng hoặc công ty" onkeydown="if (event.key === 'Enter') doSearch()">
+      <select id="location" class="input" onchange="doSearch()">
+        <option value="">Tất cả địa điểm</option>
+      </select>
+      <button id="search-btn" class="btn" onclick="doSearch()">Tìm kiếm</button>
+    </div>
+
+    <div class="layout">
+      <aside class="filters">
+        <div class="row-between"><h2>Bộ lọc</h2><button id="clear-btn" class="link" onclick="clearAll()">Xóa bộ lọc</button></div>
+
+        <label>Ngành nghề</label>
+        <select id="f-field" class="input" onchange="onSidebarChange()">
+          <option value="">Tất cả</option>
+        </select>
+
+        <label>Địa điểm</label>
+        <select id="f-location" class="input" onchange="onSidebarChange()">
+          <option value="">Tất cả</option>
+        </select>
+
+        <label>Mức lương</label>
+        <select id="f-salary" class="input" onchange="onSidebarChange()">
+          <option value="">Tất cả</option>
+          <option value="lt4">Dưới 4 triệu</option>
+          <option value="4-5">4 – 5 triệu</option>
+          <option value="ge5">Từ 5 triệu trở lên</option>
+        </select>
+
+        <label>Hình thức làm việc</label>
+        <div id="f-types" onchange="onSidebarChange()">
+          <label class="check"><input type="checkbox" value="Thực tập"> Thực tập</label>
+          <label class="check"><input type="checkbox" value="Bán thời gian"> Bán thời gian</label>
+        </div>
+      </aside>
+
+      <section>
+        <div class="row-between">
+          <h2 id="result-count"></h2>
+          <select id="sort" class="input sort" onchange="onSortChange()">
+            <option value="new">Sắp xếp: Mới nhất</option>
+            <option value="salary">Sắp xếp: Lương cao nhất</option>
+          </select>
+        </div>
+        <div id="chips" class="chips"></div>
+        <div id="job-list" class="grid-2"></div>
+        <div id="empty" class="empty" hidden>
+          <div class="empty-icon">🔍</div>
+          <h3>Không tìm thấy việc làm phù hợp</h3>
+          <p class="muted">Hãy thử đổi từ khóa hoặc bỏ bớt bộ lọc nhé.</p>
+          <button id="empty-clear" class="btn" onclick="clearAll()">Xóa bộ lọc</button>
+        </div>
+        <div id="pagination" class="pagination"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== CHI TIẾT VIỆC LÀM ===== -->
+  <main id="page-detail" class="container" hidden></main>
+
+  <footer class="container footer">
+    <b>© 2026 Career Connect</b>
+    <span>Về chúng tôi · Điều khoản · Bảo mật · hello@careerconnect.vn</span>
+  </footer>
+
+  <script src="./js/api.js?v=20261205"></script>
+  <script src="./js/auth-guard.js?v=20261205"></script>
+  <script src="js/saved_jobs.js?v=20261203"></script>
+  <script src="./js/home.js?v=20261203"></script>
+</body>
+</html>

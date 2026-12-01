@@ -1,3 +1,7 @@
+if (typeof AuthGuard !== "undefined" && !AuthGuard.requireRoles(["student"])) {
+  throw new Error("Unauthorized");
+}
+
 const CV_ANALYSIS_BASE = typeof API_BASE !== "undefined"
   ? API_BASE
   : (window.location.port === "5500" ? "http://127.0.0.1:8000" : "");
