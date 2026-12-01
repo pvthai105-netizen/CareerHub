@@ -436,6 +436,7 @@ document.addEventListener("DOMContentLoaded", () => {
     container.append(prevBtn, info, nextBtn);
   }
 
-  // Khởi chạy nạp dữ liệu Tab 1 đầu tiên
+  // Khởi chạy nạp dữ liệu cả 2 tab để cập nhật badge số lượng ngay khi vào trang
   loadUsers(1);
+  loadJobs(1);
 });
