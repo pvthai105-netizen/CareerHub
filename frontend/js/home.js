@@ -1,6 +1,9 @@
 
 // 1. CẤU HÌNH VÀ DỮ LIỆU
-const API_URL = "http://127.0.0.1:8000/jobs/";  // Địa chỉ API của backend FastAPI, Frontend sẽ gọi địa chỉ này để lấy danh sách việc làm
+const HOME_API_BASE = typeof API_BASE !== "undefined"
+  ? API_BASE
+  : (window.location.port === "5500" ? "http://127.0.0.1:8000" : "");
+const API_URL = `${HOME_API_BASE}/jobs/`;  // Địa chỉ API của backend FastAPI, tự động nhận diện local hoặc Render
 const PER_PAGE = 6;  // Số lượng việc làm hiển thị trên mỗi trang
 
 // Đối tượng lưu tên hiển thị tương ứng với từng mức lương.

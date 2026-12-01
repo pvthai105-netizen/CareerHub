@@ -10,18 +10,23 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
-  const STORAGE_KEY = "careerhub_student_profile";
+  const currentUser = typeof AuthGuard !== "undefined" && typeof AuthGuard.getUser === "function"
+    ? AuthGuard.getUser()
+    : null;
+  const STORAGE_KEY = currentUser?.id
+    ? `careerhub_student_profile_${currentUser.id}`
+    : "careerhub_student_profile";
 
-  // Dữ liệu mẫu khởi tạo nếu người dùng mới vào lần đầu
+  // Dữ liệu trống mặc định cho tài khoản mới (tránh dính tên/avatar của người khác)
   const defaultProfile = {
-    full_name: "Nguyễn Văn An",
-    phone: "0901112223",
-    university: "Học viện Công nghệ Bưu chính Viễn thông",
-    major: "Công nghệ thông tin",
-    bio: "Sinh viên năm 3 đam mê lập trình, có tinh thần cầu tiến và khả năng tự nghiên cứu, mong muốn tìm kiếm cơ hội thực tập phát triển chuyên môn.",
-    skills: "HTML/CSS, JavaScript, Python, FastAPI, MySQL, Git",
-    desired_job_type: "INTERNSHIP",
-    avatar_url: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150"
+    full_name: "",
+    phone: "",
+    university: "",
+    major: "",
+    bio: "",
+    skills: "",
+    desired_job_type: "BOTH",
+    avatar_url: ""
   };
 
   // Các trường trong Form
@@ -422,13 +427,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (localData) {
       populateForm(localData);
-    } else {
-      // Thiết lập dữ liệu khởi tạo mẫu
+    } else if (!(typeof Auth !== "undefined" && Auth.getToken())) {
       populateForm(defaultProfile);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        ...defaultProfile,
-        updated_at: new Date().toISOString()
-      }));
     }
 
     // Nếu người dùng có đăng nhập bằng tài khoản sinh viên và backend đang chạy, đồng bộ từ API
@@ -442,10 +442,14 @@ document.addEventListener("DOMContentLoaded", () => {
             updated_at: new Date().toISOString()
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(mergedData));
+          localStorage.setItem("careerhub_student_profile", JSON.stringify(mergedData));
           populateForm(mergedData);
         }
       } catch (apiErr) {
         console.warn("Không thể đồng bộ API, sử dụng dữ liệu offline từ localStorage:", apiErr.message);
+        if (!localData) {
+          populateForm(defaultProfile);
+        }
         if (lastSavedTimeEl) {
           lastSavedTimeEl.textContent = "Chưa đồng bộ được máy chủ · Đang dùng dữ liệu đã lưu cục bộ";
         }
