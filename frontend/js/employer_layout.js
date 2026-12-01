@@ -204,6 +204,10 @@
       e?.preventDefault();
       setDropdownOpen(false);
       closeSidebar();
+      if (typeof AuthGuard !== "undefined" && typeof AuthGuard.confirmLogout === "function") {
+        AuthGuard.confirmLogout("login.html?logout=1");
+        return;
+      }
       logoutModal.hidden = false;
       document.getElementById("confirmLogoutBtn")?.focus();
     };
