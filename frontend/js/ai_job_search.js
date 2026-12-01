@@ -1,4 +1,7 @@
-const AI_JOB_SEARCH_URL = "http://127.0.0.1:8000/api/jobs/ai-search";
+const AI_JOB_SEARCH_BASE = typeof API_BASE !== "undefined"
+  ? API_BASE
+  : (window.location.port === "5500" ? "http://127.0.0.1:8000" : "");
+const AI_JOB_SEARCH_URL = `${AI_JOB_SEARCH_BASE}/api/jobs/ai-search`;
 const JOB_TYPE_LABELS = {
   FULL_TIME: "Toàn thời gian",
   PART_TIME: "Bán thời gian",
