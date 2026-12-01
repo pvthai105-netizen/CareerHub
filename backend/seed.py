@@ -432,27 +432,7 @@ def seed(clean: bool = True):
         db.commit()
 
         # ==========================================================
-        # 7. TẠO LỊCH SỬ CHAT VỚI BOT TƯ VẤN (CHAT MESSAGES)
-        # ==========================================================
-        print("\n--- 7. TẠO LỊCH SỬ CHAT BOT ---")
-        student_main = students[0]  # Nguyễn Văn An
-        chat_samples = [
-            ("user", "Chào bạn, mình là sinh viên năm cuối Bách Khoa ngành CNTT, mình muốn xin tư vấn chuẩn bị hồ sơ ứng tuyển vị trí Backend Python/FastAPI."),
-            ("bot", "Chào bạn An! Với mục tiêu trở thành Backend Developer chuyên nghiệp, bạn nên tập trung vào 3 điểm cốt lõi trong CV:\n1. Nắm chắc kiến trúc RESTful API, ORM (SQLAlchemy) và tối ưu hóa câu truy vấn CSDL (đánh Index, tránh N+1 Query).\n2. Đưa vào CV các dự án cá nhân có sử dụng Docker, Redis Cache và viết Unit Test.\n3. Nêu rõ các số liệu định lượng về hiệu năng API bạn từng tối ưu (ví dụ: giảm thời gian phản hồi từ 200ms xuống 30ms)."),
-            ("user", "Khi phỏng vấn vị trí Backend, nhà tuyển dụng thường hỏi những câu hỏi nào về Database vậy bạn?"),
-            ("bot", "Các câu hỏi phỏng vấn CSDL rất phổ biến gồm có:\n1. Giải thích tính chất ACID trong giao dịch (Transaction).\n2. Phân biệt Index B-Tree và Hash Index; khi nào một câu truy vấn không tận dụng được Index?\n3. Cách giải quyết bài toán N+1 Query trong ORM (Eager Loading vs Lazy Loading).\n4. Sự khác biệt giữa NoSQL (Redis, MongoDB) và RDBMS (MySQL, PostgreSQL)."),
-            ("user", "Cảm ơn bot nhiều nhé, thông tin rất hữu ích!"),
-            ("bot", "Chúc bạn An tự tin và đạt kết quả xuất sắc trong buổi phỏng vấn sắp tới! Đừng quên theo dõi các tin tuyển dụng mới nhất từ FPT Software và MoMo trên CareerHub nhé."),
-        ]
-
-        for sender, msg in chat_samples:
-            db.add(ChatMessage(user_id=student_main.id, sender=sender, message=msg))
-            print(f"[ADD] ChatMessage ({sender}): {msg[:45]}...")
-
-        db.commit()
-
-        # ==========================================================
-        # 8. TẠO LỊCH SỬ CHẤM ĐIỂM CV BẰNG AI (CV ANALYSES)
+        # 7. TẠO LỊCH SỬ CHẤM ĐIỂM CV BẰNG AI (CV ANALYSES)
         # ==========================================================
         print("\n--- 8. TẠO ĐÁNH GIÁ CV (CV ANALYSES) ---")
         cv_samples = [
