@@ -1,4 +1,4 @@
-const AI_JOB_SEARCH_URL = "http://127.0.0.1:8000/api/jobs/ai-search";
+const AI_JOB_SEARCH_URL = `${API_BASE}/api/jobs/ai-search`;
 const JOB_TYPE_LABELS = {
   FULL_TIME: "Toàn thời gian",
   PART_TIME: "Bán thời gian",

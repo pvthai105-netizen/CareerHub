@@ -9,8 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!form || !input || !transcript || !loading || !sendButton) return;
 
-  const apiOrigin = `${window.location.protocol}//${window.location.hostname}:8000`;
-  const chatUrl = `${apiOrigin}/api/chat`;
+  const chatUrl = `${API_BASE}/api/chat`;
   const scrollToEnd = () => transcript.scrollTo({
     top: transcript.scrollHeight,
     behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
