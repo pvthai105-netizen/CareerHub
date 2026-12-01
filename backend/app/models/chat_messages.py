@@ -17,6 +17,9 @@ class ChatMessage(Base):
         nullable=False, 
         index=True
     )
+
+    # Mã phiên trò chuyện để tách nhiều đoạn chat và hiển thị lịch sử
+    session_id = Column(String(64), nullable=True, index=True)
     
     # Người gửi tin nhắn: "user" hoặc "bot" / "assistant"
     sender = Column(String(50), nullable=False)

@@ -195,25 +195,148 @@ document.addEventListener("DOMContentLoaded", () => {
     return headers;
   };
 
-  const loadHistory = async () => {
+  const newChatButtons = document.querySelectorAll("[data-new-chat]");
+  const sessionContainers = document.querySelectorAll("[data-chat-sessions]");
+  let activeSessionId = null;
+  let cachedSessions = [];
+
+  const clearMessages = () => {
+    transcript.querySelectorAll(".chat-message").forEach((el) => el.remove());
+  };
+
+  const setWelcomeVisible = (visible) => {
+    if (welcome) welcome.hidden = !visible;
+  };
+
+  const formatSessionDate = (iso) => {
+    if (!iso) return "";
+    const ts = String(iso);
+    const hasTz = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(ts);
+    const d = new Date(hasTz ? ts : `${ts}Z`);
+    if (Number.isNaN(d.getTime())) return "";
+    return new Intl.DateTimeFormat("vi-VN", {
+      day: "2-digit",
+      month: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+    }).format(d);
+  };
+
+  const renderSessions = () => {
+    sessionContainers.forEach((container) => {
+      container.replaceChildren();
+      if (!cachedSessions.length) {
+        const p = document.createElement("p");
+        p.className = "chat-history-empty";
+        p.textContent = "Chưa có lịch sử chat.";
+        container.append(p);
+        return;
+      }
+
+      cachedSessions.forEach((session) => {
+        const row = document.createElement("div");
+        row.className = `chat-history-item${session.session_id === activeSessionId ? " is-active" : ""}`;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chat-history-item-btn";
+        btn.innerHTML = `
+          <span class="chat-history-item-title">${escapeHTML(session.title)}</span>
+          <span class="chat-history-item-meta">${escapeHTML(formatSessionDate(session.updated_at))} · ${session.message_count} tin</span>
+        `;
+        btn.addEventListener("click", () => selectSession(session.session_id));
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "chat-history-delete";
+        delBtn.title = "Xóa đoạn chat";
+        delBtn.setAttribute("aria-label", "Xóa đoạn chat");
+        delBtn.textContent = "×";
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          deleteSession(session.session_id);
+        });
+
+        row.append(btn, delBtn);
+        container.append(row);
+      });
+    });
+  };
+
+  const startNewChat = () => {
+    activeSessionId = null;
+    clearMessages();
+    setWelcomeVisible(true);
+    renderSessions();
+    input.focus();
+  };
+
+  const selectSession = async (sessionId) => {
+    activeSessionId = sessionId;
+    renderSessions();
+    clearMessages();
+    try {
+      const response = await fetch(
+        `${chatUrl}/history?session_id=${encodeURIComponent(sessionId)}`,
+        { headers: getHeaders() }
+      );
+      const history = await parseResponse(response);
+      if (history.length) {
+        setWelcomeVisible(false);
+        history.forEach((item) => addMessage(item.sender, item.message, item.created_at));
+        scrollToEnd();
+      } else {
+        setWelcomeVisible(true);
+      }
+    } catch (error) {
+      setWelcomeVisible(false);
+      showError(error.message);
+    }
+  };
+
+  const deleteSession = async (sessionId) => {
+    try {
+      const response = await fetch(
+        `${chatUrl}/sessions/${encodeURIComponent(sessionId)}`,
+        { method: "DELETE", headers: getHeaders() }
+      );
+      await parseResponse(response);
+      cachedSessions = cachedSessions.filter((s) => s.session_id !== sessionId);
+      if (activeSessionId === sessionId) {
+        if (cachedSessions.length > 0) {
+          await selectSession(cachedSessions[0].session_id);
+        } else {
+          startNewChat();
+        }
+      } else {
+        renderSessions();
+      }
+    } catch (error) {
+      showError(error.message);
+    }
+  };
+
+  const loadSessions = async (autoSelectLatest = true) => {
     if (!localStorage.getItem("careerhub_token")) {
-      welcome?.remove();
+      setWelcomeVisible(false);
       showError("Vui lòng đăng nhập bằng tài khoản sinh viên để sử dụng trợ lý và xem lịch sử chat.");
       return;
     }
     try {
-      const response = await fetch(`${chatUrl}/history`, { headers: getHeaders() });
-      const history = await parseResponse(response);
-      if (history.length) {
-        welcome?.remove();
-        history.forEach((item) => addMessage(item.sender, item.message, item.created_at));
-        scrollToEnd();
+      const response = await fetch(`${chatUrl}/sessions`, { headers: getHeaders() });
+      cachedSessions = await parseResponse(response);
+      if (autoSelectLatest && cachedSessions.length > 0) {
+        await selectSession(cachedSessions[0].session_id);
+      } else {
+        renderSessions();
       }
     } catch (error) {
-      welcome?.remove();
+      setWelcomeVisible(false);
       showError(error.message);
     }
   };
+
+  newChatButtons.forEach((button) => button.addEventListener("click", startNewChat));
 
   promptButtons.forEach((button) => button.addEventListener("click", () => {
     input.value = button.dataset.chatPrompt || "";
@@ -225,7 +348,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const message = input.value.trim();
     if (!message || sendButton.disabled) return;
 
-    welcome?.remove();
+    setWelcomeVisible(false);
     addMessage("user", message);
     input.value = "";
     loading.hidden = false;
@@ -238,10 +361,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const response = await fetch(chatUrl, {
         method: "POST",
         headers: getHeaders(true),
-        body: JSON.stringify({ message }),
+        body: JSON.stringify({ message, session_id: activeSessionId }),
       });
       const data = await parseResponse(response);
+      if (data.session_id) {
+        activeSessionId = data.session_id;
+      }
       addMessage("assistant", data.reply);
+      await loadSessions(false);
     } catch (error) {
       showError(error.message);
     } finally {
@@ -261,5 +388,5 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  loadHistory();
+  loadSessions(true);
 });

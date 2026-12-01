@@ -1064,6 +1064,50 @@
                 padding: 12px 14px;
             }
         }
+      .chat-new-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        width: 100%; padding: 10px 14px; border-radius: 10px;
+        border: 1px solid #6255a5; background: #6255a5; color: #fff;
+        font: 600 13px Inter, system-ui, sans-serif; cursor: pointer; transition: all 0.15s ease;
+      }
+      .chat-new-btn:hover { background: #4f449b; border-color: #4f449b; }
+      .chat-new-btn--outline {
+        width: auto; padding: 8px 14px; background: #f3f0fb; color: #594ea7; border-color: #dcd5f2;
+      }
+      .chat-new-btn--outline:hover { background: #e8e1fa; border-color: #b8abe6; }
+      .chat-panel-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .chat-history-section { margin-top: 16px; padding-top: 14px; border-top: 1px solid #ece8f5; }
+      .chat-history-heading {
+        margin: 0 0 10px; font-size: 12px; font-weight: 700; text-transform: uppercase;
+        letter-spacing: 0.05em; color: #77738b;
+      }
+      .chat-history-list {
+        display: flex; flex-direction: column; gap: 6px; max-height: 250px; overflow-y: auto;
+      }
+      .chat-history-item {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        padding: 9px 10px; border-radius: 10px; border: 1px solid transparent;
+        background: #f8f7fc; cursor: pointer; transition: all 0.15s ease;
+      }
+      .chat-history-item:hover { background: #f2eff9; border-color: #e2dcf3; }
+      .chat-history-item.is-active { background: #ede8fb; border-color: #8176b5; }
+      .chat-history-item-btn {
+        flex: 1; min-width: 0; border: 0; background: transparent; text-align: left;
+        cursor: pointer; padding: 0; color: #292642; font-family: inherit;
+      }
+      .chat-history-item-title {
+        display: block; font-size: 13px; font-weight: 600; color: #292642;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .chat-history-item-meta {
+        display: block; font-size: 11px; color: #77738b; margin-top: 2px;
+      }
+      .chat-history-delete {
+        flex-shrink: 0; width: 24px; height: 24px; border: 0; border-radius: 6px;
+        background: transparent; color: #8c87a0; cursor: pointer; font-size: 15px; line-height: 1;
+      }
+      .chat-history-delete:hover { background: #fde8e8; color: #b83a3a; }
+      .chat-history-empty { margin: 0; font-size: 12.5px; color: #77738b; padding: 8px 2px; }
     </style>
     <link rel="stylesheet" href="./css/student_navbar.css" />
 </head>
@@ -1102,6 +1146,15 @@
           <a class="ai-assistant-sidebar-link" href="./ai_job_search.html">Tìm việc bằng AI</a>
           <a class="ai-assistant-sidebar-link" href="./cv_analysis.html">Phân tích CV</a>
       </nav>
+      <div class="chat-history-section">
+          <button type="button" class="chat-new-btn" data-new-chat style="margin-bottom: 12px;">
+              + Đoạn chat mới
+          </button>
+          <div class="chat-history-heading">Lịch sử trò chuyện</div>
+          <div class="chat-history-list" data-chat-sessions="drawer">
+              <p class="chat-history-empty">Chưa có lịch sử chat.</p>
+          </div>
+      </div>
   </aside>
 
     <main class="chat-page">
@@ -1122,6 +1175,21 @@
 
             <div class="chat-layout">
                 <aside class="chat-aside" aria-label="Gợi ý tư vấn">
+                    <section class="chat-card chat-aside-card" style="margin-bottom: 16px;">
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
+                            <h2 class="chat-section-title" style="margin:0;">
+                                <span class="material-symbols-outlined" aria-hidden="true">history</span>
+                                Lịch sử chat
+                            </h2>
+                        </div>
+                        <button type="button" class="chat-new-btn" data-new-chat style="margin-bottom: 12px;">
+                            + Đoạn chat mới
+                        </button>
+                        <div class="chat-history-list" data-chat-sessions="aside">
+                            <p class="chat-history-empty">Chưa có lịch sử chat.</p>
+                        </div>
+                    </section>
+
                     <section class="chat-card chat-aside-card">
                         <h2 class="chat-section-title">
                             <span class="material-symbols-outlined" aria-hidden="true">lightbulb</span>
@@ -1167,6 +1235,9 @@
                                 </span>
                             </div>
                         </div>
+                        <button type="button" class="chat-new-btn chat-new-btn--outline" data-new-chat>
+                            + Đoạn chat mới
+                        </button>
                     </header>
 
                     <div class="chat-transcript" data-chat-transcript aria-live="polite" aria-relevant="additions">
@@ -1244,7 +1315,7 @@
     <script src="./js/api.js"></script>
     <script src="./js/auth-guard.js?v=20261206"></script>
     <script src="./js/ai_assistant_nav.js"></script>
-    <script src="./js/chat.js"></script>
+    <script src="./js/chat.js?v=20261207"></script>
 </body>
 
 </html>

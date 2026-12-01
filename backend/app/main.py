@@ -33,7 +33,23 @@ from app.database import SessionLocal
 # Import asynccontextmanager để quản lý lúc FastAPI khởi động và tắt
 from contextlib import asynccontextmanager
 
+from sqlalchemy import inspect, text
+
 models.Base.metadata.create_all(bind=engine)
+
+
+def ensure_chat_session_column() -> None:
+    """Bổ sung cột session_id cho bảng chat_messages nếu DB cũ chưa có."""
+    inspector = inspect(engine)
+    if "chat_messages" not in inspector.get_table_names():
+        return
+    columns = {col["name"] for col in inspector.get_columns("chat_messages")}
+    if "session_id" not in columns:
+        with engine.begin() as conn:
+            conn.execute(text("ALTER TABLE chat_messages ADD COLUMN session_id VARCHAR(64)"))
+
+
+ensure_chat_session_column()
 
 # TẠO SCHEDULER
 # Tạo một bộ lập lịch chạy ngầm.
