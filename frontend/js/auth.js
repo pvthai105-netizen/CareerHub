@@ -75,6 +75,21 @@ document.addEventListener("DOMContentLoaded", () => {
         Auth.setToken(data.access_token);
 
         const user = AuthGuard.getUser();
+        if (user && user.role === "student") {
+          try {
+            const profile = await api.get("/api/students/me");
+            if (profile && profile.full_name) {
+              localStorage.setItem(
+                "careerhub_student_profile",
+                JSON.stringify({
+                  ...profile,
+                  user_id: user.id,
+                  updated_at: new Date().toISOString(),
+                })
+              );
+            }
+          } catch (_) {}
+        }
         if (user) {
           AuthGuard.redirectByRole(user.role);
         } else {
@@ -182,6 +197,16 @@ document.addEventListener("DOMContentLoaded", () => {
           if (loginData && loginData.access_token) {
             Auth.setToken(loginData.access_token);
             autoLoggedIn = true;
+            if (selectedRole === "student" && fullName) {
+              try {
+                const phoneInput = document.getElementById("reg-phone");
+                const phone = phoneInput ? phoneInput.value.trim() : "";
+                const profilePayload = { full_name: fullName };
+                if (phone) profilePayload.phone = phone;
+                await api.put("/api/students/me", profilePayload);
+                localStorage.removeItem("temp_registered_name");
+              } catch (_) {}
+            }
           }
         } catch (_) {}
 

@@ -89,21 +89,59 @@ const AuthGuard = {
     if (user) {
       let displayName = user.role === "student" ? "Sinh viên" : user.role === "employer" ? "Nhà tuyển dụng" : "Quản trị";
       let initials = user.role === "student" ? "SV" : user.role === "employer" ? "NTD" : "AD";
+      let avatarUrl = "";
 
-      // Nếu là sinh viên, lấy tên từ thông tin profile đã lưu nếu có
+      // Nếu là sinh viên, lấy tên & ảnh đại diện từ thông tin profile khớp user_id đã lưu (hoặc tên vừa đăng ký)
       if (user.role === "student") {
+        let matchedProfile = false;
         try {
           const profile = JSON.parse(localStorage.getItem("careerhub_student_profile") || "{}");
-          if (profile.full_name) {
-            displayName = profile.full_name;
-            const parts = profile.full_name.trim().split(/\s+/);
-            if (parts.length >= 2) {
-              initials = (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-            } else if (parts.length === 1 && parts[0]) {
-              initials = parts[0].slice(0, 2).toUpperCase();
+          const isSameUser = profile.user_id != null && String(profile.user_id) === String(user.id);
+          if (isSameUser) {
+            matchedProfile = Boolean(profile.full_name);
+            if (profile.full_name) {
+              displayName = profile.full_name;
+            }
+            if (typeof profile.avatar_url === "string") {
+              const trimmedAvatar = profile.avatar_url.trim();
+              if (/^(https?:\/\/|\/)/i.test(trimmedAvatar)) {
+                avatarUrl = trimmedAvatar;
+              }
+            }
+          } else {
+            const tempName = localStorage.getItem("temp_registered_name");
+            if (tempName) {
+              displayName = tempName;
             }
           }
         } catch (_) {}
+
+        const parts = displayName.trim().split(/\s+/);
+        if (parts.length >= 2) {
+          initials = (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+        } else if (parts.length === 1 && parts[0]) {
+          initials = parts[0].slice(0, 2).toUpperCase();
+        }
+
+        if (!matchedProfile && typeof api !== "undefined" && !this._studentProfileSyncStarted) {
+          this._studentProfileSyncStarted = true;
+          api
+            .get("/api/students/me")
+            .then((apiData) => {
+              if (apiData && apiData.full_name) {
+                localStorage.setItem(
+                  "careerhub_student_profile",
+                  JSON.stringify({
+                    ...apiData,
+                    user_id: user.id,
+                    updated_at: new Date().toISOString(),
+                  })
+                );
+                this.renderNavbar();
+              }
+            })
+            .catch(() => {});
+        }
       }
 
       const profileUrl = user.role === "student" ? "profile.html" : user.role === "employer" ? "employer_profile.html" : "admin_dashboard.html";
@@ -116,12 +154,13 @@ const AuthGuard = {
           .replace(/'/g, "&#39;");
       const safeDisplayName = escapeHtml(displayName);
       const safeInitials = escapeHtml(initials);
+      const existingNotificationCenter = navActions.querySelector(".notification-center");
 
       navActions.innerHTML = `
         <div style="display: inline-flex; align-items: center; gap: 10px;">
           <a href="${profileUrl}" title="Xem hồ sơ cá nhân" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; padding: 4px 12px; background: #F2EFF9; border-radius: 9999px; transition: all 0.2s; border: 1px solid #E8E5F0;">
-            <span style="width: 26px; height: 26px; border-radius: 50%; background-color: #8176B5; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700;">
-              ${safeInitials}
+            <span class="nav-avatar-badge" style="width: 26px; height: 26px; border-radius: 50%; background-color: #8176B5; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; overflow: hidden; flex-shrink: 0;">
+              <span class="nav-avatar-initials">${safeInitials}</span>
             </span>
             <span style="font-size: 13px; font-weight: 600; color: #292642; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
               ${safeDisplayName}
@@ -132,6 +171,27 @@ const AuthGuard = {
           </button>
         </div>
       `;
+
+      if (existingNotificationCenter) {
+        navActions.prepend(existingNotificationCenter);
+      }
+
+      if (avatarUrl) {
+        const badge = navActions.querySelector(".nav-avatar-badge");
+        const initialsEl = navActions.querySelector(".nav-avatar-initials");
+        if (badge && initialsEl) {
+          const img = document.createElement("img");
+          img.src = avatarUrl;
+          img.alt = displayName;
+          img.style.cssText = "width: 100%; height: 100%; object-fit: cover; display: block;";
+          initialsEl.style.display = "none";
+          img.addEventListener("error", () => {
+            img.remove();
+            initialsEl.style.display = "";
+          });
+          badge.append(img);
+        }
+      }
 
       const btnLogout = document.getElementById("btn-navbar-logout");
       if (btnLogout) {

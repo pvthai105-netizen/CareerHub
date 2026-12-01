@@ -125,7 +125,8 @@ document.addEventListener("DOMContentLoaded", () => {
   async function openCv(applicant, download, button) {
     button.disabled = true;
     try {
-      const response = await fetch(`/api/jobs/${applicant.job_id}/applications/${applicant.id}/cv`, {
+      const apiOrigin = typeof API_BASE !== "undefined" ? API_BASE : "";
+      const response = await fetch(`${apiOrigin}/api/jobs/${applicant.job_id}/applications/${applicant.id}/cv`, {
         headers: { Authorization: `Bearer ${Auth.getToken()}` },
       });
       if (!response.ok) {

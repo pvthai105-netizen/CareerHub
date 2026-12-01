@@ -214,9 +214,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if (previewAvatar) {
       const url = inputAvatarUrl.value.trim();
-      if (url) {
-        previewAvatar.src = url;
-      }
+      previewAvatar.src = url || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150";
     }
     if (previewJobType) {
       const selected = getSelectedJobType();
@@ -409,21 +407,39 @@ document.addEventListener("DOMContentLoaded", () => {
    * 2. Nếu localStorage chưa có, dùng defaultProfile.
    * 3. Nếu người dùng đã đăng nhập (có token), gọi API /api/students/me để cập nhật đồng bộ.
    */
+  let lastSyncedProfile = null;
+
   async function loadInitialData() {
+    const isLoggedIn = typeof Auth !== "undefined" && Boolean(Auth.getToken());
+    const currentUser =
+      isLoggedIn && typeof AuthGuard !== "undefined" ? AuthGuard.getUser() : null;
+    const currentUserId = currentUser ? currentUser.id : null;
+
     let localData = null;
     const rawLocal = localStorage.getItem(STORAGE_KEY);
     if (rawLocal) {
       try {
-        localData = JSON.parse(rawLocal);
+        const parsed = JSON.parse(rawLocal);
+        if (!isLoggedIn || (parsed && parsed.user_id != null && String(parsed.user_id) === String(currentUserId))) {
+          localData = parsed;
+        } else {
+          localStorage.removeItem(STORAGE_KEY);
+        }
       } catch (err) {
         console.error("Lỗi parse localStorage:", err);
       }
     }
 
+    const tempName = localStorage.getItem("temp_registered_name");
     if (localData) {
       populateForm(localData);
+    } else if (isLoggedIn) {
+      populateForm({
+        full_name: tempName || "",
+        desired_job_type: "BOTH",
+      });
     } else {
-      // Thiết lập dữ liệu khởi tạo mẫu
+      // Chỉ dùng dữ liệu mẫu khi xem giao diện offline chưa đăng nhập
       populateForm(defaultProfile);
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         ...defaultProfile,
@@ -432,17 +448,33 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Nếu người dùng có đăng nhập bằng tài khoản sinh viên và backend đang chạy, đồng bộ từ API
-    if (typeof Auth !== "undefined" && Auth.getToken() && typeof api !== "undefined") {
+    if (isLoggedIn && typeof api !== "undefined") {
       if (lastSavedTimeEl) lastSavedTimeEl.textContent = "Đang đồng bộ hồ sơ từ máy chủ...";
       try {
-        const apiData = await api.get("/students/me");
+        let apiData = await api.get("/api/students/me");
         if (apiData) {
+          const emailPrefix = apiData.email ? apiData.email.split("@")[0] : "";
+          if (tempName && (!apiData.full_name || apiData.full_name === emailPrefix)) {
+            try {
+              apiData = await api.put("/api/students/me", { full_name: tempName });
+            } catch (_) {
+              apiData.full_name = tempName;
+            }
+          }
+          if (tempName) {
+            localStorage.removeItem("temp_registered_name");
+          }
           const mergedData = {
             ...apiData,
+            user_id: currentUserId,
             updated_at: new Date().toISOString()
           };
+          lastSyncedProfile = mergedData;
           localStorage.setItem(STORAGE_KEY, JSON.stringify(mergedData));
           populateForm(mergedData);
+          if (typeof AuthGuard !== "undefined") {
+            AuthGuard.renderNavbar();
+          }
         }
       } catch (apiErr) {
         console.warn("Không thể đồng bộ API, sử dụng dữ liệu offline từ localStorage:", apiErr.message);
@@ -470,7 +502,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // 2. Thu thập dữ liệu
+    const currentUser =
+      typeof AuthGuard !== "undefined" ? AuthGuard.getUser() : null;
     const formData = {
+      user_id: currentUser ? currentUser.id : null,
       full_name: inputFullName.value.trim(),
       phone: inputPhone.value.trim() || null,
       university: inputUniversity.value.trim() || null,
@@ -496,7 +531,7 @@ document.addEventListener("DOMContentLoaded", () => {
       let apiSynced = false;
       if (typeof Auth !== "undefined" && Auth.getToken() && typeof api !== "undefined") {
         try {
-          await api.put("/students/me", {
+          const updatedProfile = await api.put("/api/students/me", {
             full_name: formData.full_name,
             phone: formData.phone,
             university: formData.university,
@@ -506,6 +541,14 @@ document.addEventListener("DOMContentLoaded", () => {
             desired_job_type: formData.desired_job_type,
             avatar_url: formData.avatar_url
           });
+          if (updatedProfile) {
+            lastSyncedProfile = {
+              ...updatedProfile,
+              user_id: currentUser ? currentUser.id : null,
+              updated_at: new Date().toISOString()
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(lastSyncedProfile));
+          }
           apiSynced = true;
         } catch (apiErr) {
           console.warn("Lưu cục bộ thành công, chưa đồng bộ được API:", apiErr.message);
@@ -524,8 +567,11 @@ document.addEventListener("DOMContentLoaded", () => {
         : "Đã lưu thông tin vào trình duyệt (F5 vẫn giữ nguyên dữ liệu)!";
       showToast("Cập nhật thành công", successMsg, false);
 
-      // Cập nhật lại live preview
+      // Cập nhật lại live preview và navbar
       updateLivePreview();
+      if (typeof AuthGuard !== "undefined") {
+        AuthGuard.renderNavbar();
+      }
     } catch (err) {
       showToast("Lỗi lưu dữ liệu", err.message || "Không thể lưu dữ liệu.", true);
     } finally {
@@ -542,9 +588,13 @@ document.addEventListener("DOMContentLoaded", () => {
   if (btnReset) {
     btnReset.addEventListener("click", () => {
       if (confirm("Bạn có chắc muốn khôi phục lại dữ liệu ban đầu không?")) {
-        populateForm(defaultProfile);
+        const isLoggedIn = typeof Auth !== "undefined" && Boolean(Auth.getToken());
+        const resetTarget = isLoggedIn
+          ? (lastSyncedProfile || { full_name: "", desired_job_type: "BOTH" })
+          : defaultProfile;
+        populateForm(resetTarget);
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          ...defaultProfile,
+          ...resetTarget,
           updated_at: new Date().toISOString()
         }));
         showToast("Đã khôi phục", "Đã đặt lại dữ liệu về trạng thái ban đầu.");

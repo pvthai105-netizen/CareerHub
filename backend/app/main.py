@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, status
+from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from app.database import engine
@@ -17,6 +17,8 @@ from app.routers import employer_router
 from app.routers import admin_router
 from app.routers import admin_job_router
 from app.routers import application_router
+from app.routers import notification_router
+from app.routers import save_router
 from fastapi.middleware.cors import CORSMiddleware
 
 # Import BackgroundScheduler để tạo bộ lập lịch chạy tự động
@@ -123,6 +125,15 @@ app.add_middleware(
     allow_headers=["*"],              # Cho phép bất kỳ header nào (Authorization, Content-Type,…)
 )
 
+@app.middleware("http")
+async def disable_frontend_stale_cache(request: Request, call_next):
+    response = await call_next(request)
+    path = request.url.path
+    if path == "/" or path.endswith((".html", ".js", ".css")):
+        response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
 @app.get("/api/health")
 def health():
     return {"status": "ok"}
@@ -138,6 +149,8 @@ app.include_router(chat_router.router)
 app.include_router(ai_job_search_router.router)
 app.include_router(cv_analysis_router.router)
 app.include_router(application_router.router)
+app.include_router(notification_router.router)
+app.include_router(save_router.router)
 
 @app.api_route("/api/{path:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"], include_in_schema=False)
 def api_not_found(path: str):

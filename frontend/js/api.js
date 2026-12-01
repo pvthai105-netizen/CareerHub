@@ -11,18 +11,42 @@ const API_PREFIX = "/api"; // ← đã thêm cơ chế xử lý tiền tố API
 
 function buildUrl(path) {
   // Đảm bảo đường dẫn luôn bắt đầu bằng /
-  const cleanPath = path.startsWith('/') ? path : '/' + path;
-  // Backend không sử dụng tiền tố /api, trả về đường dẫn sạch
-  return cleanPath;
+  const cleanPath = path.startsWith("/") ? path : "/" + path;
+  if (
+    cleanPath === "/api" ||
+    cleanPath.startsWith("/api/") ||
+    cleanPath.startsWith("/user/")
+  ) {
+    return cleanPath;
+  }
+  const isJobsRouteWithoutApi =
+    (cleanPath === "/jobs" ||
+      cleanPath.startsWith("/jobs/") ||
+      cleanPath.startsWith("/jobs?")) &&
+    !/^\/jobs\/[^/]+\/applications(\/|$|\?)/.test(cleanPath) &&
+    !/^\/jobs\/ai-search(\/|$|\?)/.test(cleanPath);
+  if (isJobsRouteWithoutApi) {
+    return cleanPath;
+  }
+  return API_PREFIX + cleanPath;
 }
 
 
 const TOKEN_KEY = "careerhub_token";
+const STUDENT_PROFILE_STORAGE_KEY = "careerhub_student_profile";
+const TEMP_REGISTERED_NAME_KEY = "temp_registered_name";
 
 const Auth = {
   getToken: () => localStorage.getItem(TOKEN_KEY),
-  setToken: (token) => localStorage.setItem(TOKEN_KEY, token),
-  clear: () => localStorage.removeItem(TOKEN_KEY),
+  setToken: (token) => {
+    localStorage.setItem(TOKEN_KEY, token);
+    localStorage.removeItem(STUDENT_PROFILE_STORAGE_KEY);
+  },
+  clear: () => {
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(STUDENT_PROFILE_STORAGE_KEY);
+    localStorage.removeItem(TEMP_REGISTERED_NAME_KEY);
+  },
 };
 
 async function apiFetch(path, options = {}) {

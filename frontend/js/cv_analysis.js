@@ -1,4 +1,4 @@
-const CV_ANALYSIS_URL = "http://127.0.0.1:8000/api/students/me/cv-analyses";
+const CV_ANALYSIS_URL = `${typeof API_BASE !== "undefined" ? API_BASE : ""}/api/students/me/cv-analyses`;
 const MAX_CV_SIZE = 5 * 1024 * 1024;
 const CV_ANALYSIS_LISTS = [
   ["strengths", "cv-strengths", "Chưa có điểm mạnh được ghi nhận."],
