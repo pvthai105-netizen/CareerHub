@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (btnLogout) {
     btnLogout.addEventListener("click", () => {
       if (typeof AuthGuard !== "undefined" && typeof AuthGuard.confirmLogout === "function") {
-        AuthGuard.confirmLogout("login.html");
+        AuthGuard.confirmLogout("login.html?logout=1");
       } else {
         Auth.clear();
         window.location.href = "login.html";

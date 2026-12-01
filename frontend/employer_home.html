@@ -171,18 +171,21 @@
         <div id="empHomeErrorSlot"></div>
 
         <!-- Hero chào mừng Nhà tuyển dụng -->
-        <section class="dash-card" style="background: linear-gradient(135deg, #594ea7 0%, #6d61bd 100%); color: #ffffff; border: none; margin-bottom: 24px; padding: 28px 32px;">
-          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;">
+        <section class="dash-card" style="position: relative; overflow: hidden; background: linear-gradient(120deg, rgba(61, 50, 128, 0.92) 0%, rgba(89, 78, 167, 0.78) 55%, rgba(109, 97, 189, 0.52) 100%), url('employer-banner.jpg') center right / cover no-repeat; color: #ffffff; border: 1px solid rgba(255,255,255,0.16); box-shadow: 0 18px 40px rgba(79, 68, 155, 0.22); margin-bottom: 24px; padding: 34px 36px; border-radius: 18px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; position: relative; z-index: 1;">
             <div style="max-width: 620px;">
-              <span style="display:inline-block; background: rgba(255,255,255,0.18); padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; margin-bottom: 12px;">CỔNG NHÀ TUYỂN DỤNG</span>
-              <h1 style="margin: 0 0 8px; font-size: 26px; font-weight: 700; color: #ffffff;">Không gian tuyển dụng doanh nghiệp</h1>
-              <p style="margin: 0; font-size: 14.5px; color: rgba(255,255,255,0.88); line-height: 1.55;">
+              <span style="display:inline-flex; align-items:center; gap:6px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(6px); padding: 5px 13px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; margin-bottom: 14px;">
+                <span style="width:7px; height:7px; border-radius:50%; background:#a7f3d0;"></span>
+                CỔNG NHÀ TUYỂN DỤNG
+              </span>
+              <h1 style="margin: 0 0 10px; font-size: 28px; font-weight: 700; color: #ffffff; letter-spacing: -0.01em;">Không gian tuyển dụng doanh nghiệp</h1>
+              <p style="margin: 0; font-size: 14.5px; color: rgba(255,255,255,0.9); line-height: 1.6;">
                 Đăng tin tuyển dụng mới, sàng lọc hồ sơ ứng viên và cập nhật thông tin thương hiệu tuyển dụng của công ty bạn.
               </p>
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-              <a href="job_post.html" class="btn" style="background: #ffffff; color: #594ea7; font-weight: 700; text-decoration: none; padding: 10px 18px; border-radius: 10px;">+ Đăng tin tuyển dụng</a>
-              <a href="employer_applications.html" class="btn" style="background: rgba(255,255,255,0.16); color: #ffffff; border: 1px solid rgba(255,255,255,0.35); font-weight: 600; text-decoration: none; padding: 10px 18px; border-radius: 10px;">Xem ứng viên</a>
+              <a href="job_post.html" class="btn" style="background: #ffffff; color: #4b3f8f; font-weight: 700; text-decoration: none; padding: 11px 20px; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.15);">+ Đăng tin tuyển dụng</a>
+              <a href="employer_applications.html" class="btn" style="background: rgba(255,255,255,0.15); color: #ffffff; border: 1px solid rgba(255,255,255,0.35); backdrop-filter: blur(6px); font-weight: 600; text-decoration: none; padding: 11px 20px; border-radius: 10px;">Xem ứng viên</a>
             </div>
           </div>
         </section>
@@ -246,7 +249,7 @@
 
   <script src="js/api.js?v=20261202"></script>
   <script src="js/auth-guard.js?v=20261202"></script>
-  <script src="js/employer_layout.js?v=20261202"></script>
+  <script src="js/employer_layout.js?v=20261206"></script>
   <script src="js/employer_home.js?v=20261202"></script>
 </body>
 </html>

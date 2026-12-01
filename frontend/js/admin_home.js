@@ -30,16 +30,16 @@
         api.get("/admin/jobs?status=DRAFT&page=1&limit=5"),
       ]);
 
-      const users = dashData.users || {};
-      const jobs = dashData.jobs || {};
+      const users = dashData.user_stats || {};
+      const jobs = dashData.job_stats || {};
 
       const elUsers = document.getElementById("adminHomeTotalUsers");
       const elActiveJobs = document.getElementById("adminHomeActiveJobs");
       const elDraftJobs = document.getElementById("adminHomeDraftJobs");
       const elTotalApps = document.getElementById("adminHomeTotalApps");
 
-      if (elUsers) elUsers.textContent = (users.total ?? 0).toLocaleString("vi-VN");
-      if (elActiveJobs) elActiveJobs.textContent = (jobs.active ?? 0).toLocaleString("vi-VN");
+      if (elUsers) elUsers.textContent = (users.total_users ?? 0).toLocaleString("vi-VN");
+      if (elActiveJobs) elActiveJobs.textContent = (jobs.active_jobs ?? 0).toLocaleString("vi-VN");
       if (elDraftJobs) elDraftJobs.textContent = (draftJobsData.total ?? 0).toLocaleString("vi-VN");
       if (elTotalApps) elTotalApps.textContent = (dashData.total_applications ?? 0).toLocaleString("vi-VN");
 
