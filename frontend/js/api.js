@@ -19,8 +19,13 @@ function buildUrl(path) {
     return cleanPath;
   }
 
-  // Các API /user giữ nguyên theo cấu hình route riêng
-  if (cleanPath === "/user" || cleanPath.startsWith("/user/")) {
+  // Các API /user và /jobs giữ nguyên theo cấu hình route riêng (không có tiền tố /api)
+  if (
+    cleanPath === "/user" ||
+    cleanPath.startsWith("/user/") ||
+    cleanPath === "/jobs" ||
+    cleanPath.startsWith("/jobs/")
+  ) {
     return cleanPath;
   }
 
@@ -32,10 +37,26 @@ function buildUrl(path) {
 
 const TOKEN_KEY = "careerhub_token";
 
+function clearAccountCaches() {
+  localStorage.removeItem("careerhub_student_profile");
+  localStorage.removeItem("temp_registered_name");
+  Object.keys(localStorage).forEach((key) => {
+    if (key.startsWith("careerhub_student_profile_")) {
+      localStorage.removeItem(key);
+    }
+  });
+}
+
 const Auth = {
   getToken: () => localStorage.getItem(TOKEN_KEY),
-  setToken: (token) => localStorage.setItem(TOKEN_KEY, token),
-  clear: () => localStorage.removeItem(TOKEN_KEY),
+  setToken: (token) => {
+    clearAccountCaches();
+    localStorage.setItem(TOKEN_KEY, token);
+  },
+  clear: () => {
+    localStorage.removeItem(TOKEN_KEY);
+    clearAccountCaches();
+  },
 };
 
 async function apiFetch(path, options = {}) {

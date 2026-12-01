@@ -17,6 +17,8 @@ from app.routers import employer_router
 from app.routers import admin_router
 from app.routers import admin_job_router
 from app.routers import application_router
+from app.routers import notification_router
+from app.routers import save_router
 from fastapi.middleware.cors import CORSMiddleware
 
 # Import BackgroundScheduler để tạo bộ lập lịch chạy tự động
@@ -138,6 +140,8 @@ app.include_router(chat_router.router)
 app.include_router(ai_job_search_router.router)
 app.include_router(cv_analysis_router.router)
 app.include_router(application_router.router)
+app.include_router(notification_router.router)
+app.include_router(save_router.router)
 
 @app.api_route("/api/{path:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"], include_in_schema=False)
 def api_not_found(path: str):

@@ -253,7 +253,7 @@ document.addEventListener("DOMContentLoaded", () => {
     submitButton.disabled = true;
     submitButton.innerHTML = 'Đang gửi hồ sơ <span aria-hidden="true">…</span>';
     try {
-      await api.post(`/jobs/${jobSelect.value}/applications`, body);
+      await api.post(`/api/jobs/${jobSelect.value}/applications`, body);
       form.reset();
       cvFileName.textContent = "Chọn CV từ thiết bị";
       cvHint.className = "field-hint";

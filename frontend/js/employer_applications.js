@@ -125,7 +125,8 @@ document.addEventListener("DOMContentLoaded", () => {
   async function openCv(applicant, download, button) {
     button.disabled = true;
     try {
-      const response = await fetch(`/api/jobs/${applicant.job_id}/applications/${applicant.id}/cv`, {
+      const base = typeof API_BASE !== "undefined" ? API_BASE : "";
+      const response = await fetch(`${base}/api/jobs/${applicant.job_id}/applications/${applicant.id}/cv`, {
         headers: { Authorization: `Bearer ${Auth.getToken()}` },
       });
       if (!response.ok) {
@@ -157,7 +158,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!newStatus) return;
     button.disabled = true;
     try {
-      await apiFetch(`/jobs/${applicant.job_id}/applications/${applicant.id}/status`, {
+      await apiFetch(`/api/jobs/${applicant.job_id}/applications/${applicant.id}/status`, {
         method: "PATCH",
         body: { status: newStatus },
       });
@@ -184,7 +185,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const query = params.toString();
     setFeedback("Đang tải hồ sơ ứng tuyển...");
     try {
-      const applicants = await api.get(`/jobs/${jobId}/applications${query ? `?${query}` : ""}`);
+      const applicants = await api.get(`/api/jobs/${jobId}/applications${query ? `?${query}` : ""}`);
       list.replaceChildren();
       count.textContent = `${applicants.length} ứng viên`;
       if (applicants.length === 0) {
