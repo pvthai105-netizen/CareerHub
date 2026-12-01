@@ -1,3 +1,7 @@
+if (typeof AuthGuard !== "undefined" && !AuthGuard.requireRoles(["student"])) {
+  throw new Error("Unauthorized");
+}
+
 const AI_JOB_SEARCH_BASE = typeof API_BASE !== "undefined"
   ? API_BASE
   : (window.location.port === "5500" ? "http://127.0.0.1:8000" : "");
@@ -52,7 +56,7 @@ function renderRecommendation(item, index) {
       </div>
       <small class="ai-job-company">${escapeHTML(company)}</small>
       <h2 class="ai-job-title">
-        <a href="./home.html#/job/${jobId}">${escapeHTML(job.title)}</a>
+        <a href="./student_home.html#/job/${jobId}">${escapeHTML(job.title)}</a>
       </h2>
       <p class="ai-job-meta">${escapeHTML(job.location)} · ${escapeHTML(jobType)} · ${escapeHTML(job.industry)}</p>
       <p class="ai-job-salary">${escapeHTML(formatSalary(job))}</p>
@@ -60,7 +64,7 @@ function renderRecommendation(item, index) {
         <h3>Lý do phù hợp</h3>
         <ul>${reasonsHTML}</ul>
       </div>
-      <a class="ai-detail-link" href="./home.html#/job/${jobId}">Xem chi tiết tin tuyển dụng →</a>
+      <a class="ai-detail-link" href="./student_home.html#/job/${jobId}">Xem chi tiết tin tuyển dụng →</a>
     </article>
   `;
 }

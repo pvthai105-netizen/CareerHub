@@ -41,21 +41,23 @@ const AuthGuard = {
     };
   },
 
-  // Điều hướng người dùng về trang tương ứng theo vai trò
-  redirectByRole(role) {
+  // Lấy URL trang chủ tương ứng theo vai trò
+  getHomeUrl(role) {
     switch (role) {
       case "student":
-        window.location.href = "home.html"; // Dẫn về trang tìm việc làm (sinh viên đăng nhập)
-        break;
+        return "student_home.html";
       case "employer":
-        window.location.href = "employer_dashboard.html"; // Dashboard doanh nghiệp
-        break;
+        return "employer_home.html";
       case "admin":
-        window.location.href = "admin_dashboard.html"; // Dashboard quản trị viên
-        break;
+        return "admin_home.html";
       default:
-        window.location.href = "home.html";
+        return "home.html";
     }
+  },
+
+  // Điều hướng người dùng về trang tương ứng theo vai trò
+  redirectByRole(role) {
+    window.location.href = this.getHomeUrl(role);
   },
 
   // Hàm chặn truy cập trái quyền (Dùng ở đầu các trang cần bảo vệ)
@@ -73,7 +75,7 @@ const AuthGuard = {
 
     if (allowedRoles.length > 0 && !allowedRoles.includes(user.role)) {
       alert("Bạn không có quyền truy cập vào trang này!");
-      window.location.href = "home.html";
+      window.location.href = this.getHomeUrl(user.role);
       return null;
     }
 
@@ -82,13 +84,32 @@ const AuthGuard = {
 
   // Ẩn/đổi các mục trên thanh Navbar theo đúng vai trò đang đăng nhập
   syncRoleNavbar(user) {
+    if (!user) return;
+    const homeHref = `./${this.getHomeUrl(user.role)}`;
+
+    document.querySelectorAll(".brand-logo, .logo.brand-logo, #nav-home").forEach((el) => {
+      if (el.tagName === "A") {
+        el.setAttribute("href", homeHref);
+      }
+    });
+
+    if (user.role === "student") {
+      document.querySelectorAll('a[href="./home.html"], a[href="home.html"]').forEach((el) => {
+        el.setAttribute("href", "./student_home.html");
+      });
+      document.querySelectorAll('a[href^="./home.html#"], a[href^="home.html#"]').forEach((el) => {
+        const hash = el.getAttribute("href").split("#")[1] || "";
+        el.setAttribute("href", `./student_home.html#${hash}`);
+      });
+    }
+
     const navMenu = document.querySelector(".student-nav-menu");
-    if (!navMenu || !user) return;
+    if (!navMenu) return;
 
     let links = null;
     if (user.role === "employer") {
       links = [
-        { href: "./home.html", label: "Trang chủ", id: "nav-home" },
+        { href: "./employer_home.html", label: "Trang chủ", id: "nav-home" },
         { href: "./employer_dashboard.html", label: "Tổng quan NTD" },
         { href: "./job_post.html", label: "Tin tuyển dụng" },
         { href: "./employer_applications.html", label: "Ứng viên" },
@@ -96,7 +117,7 @@ const AuthGuard = {
       ];
     } else if (user.role === "admin") {
       links = [
-        { href: "./home.html", label: "Trang chủ", id: "nav-home" },
+        { href: "./admin_home.html", label: "Trang chủ", id: "nav-home" },
         { href: "./admin_dashboard.html", label: "Tổng quan Admin" },
         { href: "./admin.html", label: "Quản lý & Duyệt tin" },
       ];

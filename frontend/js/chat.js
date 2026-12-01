@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
+  if (typeof AuthGuard !== "undefined" && !AuthGuard.requireRoles(["student"])) return;
   const form = document.querySelector("[data-chat-form]");
   const input = document.querySelector("[data-chat-input]");
   const transcript = document.querySelector("[data-chat-transcript]");
