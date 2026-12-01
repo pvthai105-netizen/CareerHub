@@ -32,18 +32,12 @@
             </div>
           </div>
 
-          <nav class="emp-nav" aria-label="Menu quản lý nhà tuyển dụng">
-            <ul class="emp-nav-menu">
-              <li class="emp-nav-item">
-                <a href="employer_dashboard.html">
-                  <span class="emp-nav-num">01</span>
-                  <svg class="emp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-                    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-                    <rect x="14" y="14" width="7" height="7" rx="1"></rect>
-                    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-                  </svg>
-                  <span class="emp-nav-text">Tổng quan</span>
+          <nav class="sidebar-menu">
+            <ul>
+              <li>
+                <a href="employer_dashboard.html" class="menu-item">
+                  <span class="menu-num">01</span>
+                  <span class="menu-text">Tổng quan</span>
                 </a>
               </li>
               <li class="emp-nav-item">
@@ -56,16 +50,10 @@
                   <span class="emp-nav-text">Tin tuyển dụng</span>
                 </a>
               </li>
-              <li class="emp-nav-item">
-                <a href="employer_applications.html">
-                  <span class="emp-nav-num">03</span>
-                  <svg class="emp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="9" cy="7" r="4"></circle>
-                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                  </svg>
-                  <span class="emp-nav-text">Ứng viên</span>
+              <li>
+                <a href="employer_applications.html" class="menu-item">
+                  <span class="menu-num">03</span>
+                  <span class="menu-text">Ứng viên</span>
                 </a>
               </li>
               <li class="emp-nav-item active">
@@ -83,13 +71,10 @@
                   <span class="emp-nav-text">Hồ sơ công ty</span>
                 </a>
               </li>
-              <li class="emp-nav-item">
-                <a href="chat.html">
-                  <span class="emp-nav-num">05</span>
-                  <svg class="emp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                  </svg>
-                  <span class="emp-nav-text">Trợ lý AI</span>
+              <li>
+                <a href="chat.html" class="menu-item">
+                  <span class="menu-num">05</span>
+                  <span class="menu-text">Tin nhắn</span>
                 </a>
               </li>
             </ul>
@@ -114,22 +99,18 @@
       <!-- ====================================================================
          2. NỘI DUNG CHÍNH (KHUNG HỒ SƠ DOANH NGHIỆP)
          ==================================================================== -->
-      <div class="emp-main">
-        <!-- Unified Topbar Header -->
-        <header class="emp-topbar">
-          <div class="emp-topbar-left">
-            <button type="button" class="emp-hamburger-btn" id="empHamburger" aria-label="Mở menu" aria-expanded="false" aria-controls="empSidebar">
+      <div class="main-content">
+        <!-- Top header -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <button type="button" class="hamburger-btn" id="hamburger" aria-label="Mở menu điều hướng" aria-expanded="false">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="3" y1="12" x2="21" y2="12"></line>
                 <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
                 <line x1="3" y1="18" x2="21" y2="18"></line>
               </svg>
             </button>
-            <div class="emp-topbar-breadcrumb" aria-label="Điều hướng trang">
-              <span>Không gian tuyển dụng</span>
-              <span class="sep" aria-hidden="true">/</span>
-              <span class="current">Hồ sơ công ty</span>
-            </div>
+            <span class="topbar-badge">Không gian tuyển dụng</span>
           </div>
 
           <div class="emp-topbar-actions dash-topbar-actions">
@@ -182,6 +163,7 @@
 
         <!-- Nội dung cuộn -->
         <main class="page-body">
+          <div id="employer-profile-status" style="margin-bottom: 16px;" hidden></div>
           <!-- Banner tiêu đề và nút thao tác -->
           <div class="page-header-row">
             <div>
@@ -481,7 +463,7 @@
     <!-- Scripts -->
     <script src="js/api.js"></script>
     <script src="js/auth-guard.js"></script>
-    <script src="js/employer_layout.js"></script>
+    <script src="js/ui.js"></script>
     <script src="js/employer_profile.js"></script>
   </body>
 </html>
