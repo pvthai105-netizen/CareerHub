@@ -86,6 +86,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
 
       emptyState.style.display = "none";
+      const currentRole = typeof AuthGuard !== "undefined" ? AuthGuard.getUser()?.role : null;
+      const isNonStudent = currentRole === "employer" || currentRole === "admin";
       jobsListContainer.innerHTML = jobs
         .map(
           (job) => `
@@ -99,9 +101,11 @@ document.addEventListener("DOMContentLoaded", async () => {
               </div>
               <div class="job-card-salary">${formatSalary(job.salary_min, job.salary_max)}</div>
             </div>
-            <a href="home.html#/job/${job.job_id || job.id}" class="btn btn-primary" style="white-space: nowrap;">
-              Ứng tuyển ngay
-            </a>
+            ${
+              isNonStudent
+                ? `<span class="job-type-badge" style="white-space: nowrap;">Đang tuyển</span>`
+                : `<a href="home.html#/job/${job.job_id || job.id}" class="btn btn-primary" style="white-space: nowrap;">Ứng tuyển ngay</a>`
+            }
           </div>
         `
         )

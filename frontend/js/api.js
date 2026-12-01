@@ -45,6 +45,13 @@ function clearAccountCaches() {
       localStorage.removeItem(key);
     }
   });
+  try {
+    Object.keys(sessionStorage).forEach((key) => {
+      if (key.startsWith("careerhub_emp_shell_")) {
+        sessionStorage.removeItem(key);
+      }
+    });
+  } catch (_) {}
 }
 
 const Auth = {

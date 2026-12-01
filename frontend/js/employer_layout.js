@@ -8,6 +8,23 @@
  */
 (() => {
   function initEmployerShell() {
+    // 0. Nút quay lại Trang chủ ở Topbar (phủ toàn bộ các trang Employer)
+    const topbarActions = document.querySelector(".emp-topbar-actions");
+    if (topbarActions && !topbarActions.querySelector(".emp-back-home-btn")) {
+      const backBtn = document.createElement("a");
+      backBtn.href = "home.html";
+      backBtn.className = "emp-back-home-btn";
+      backBtn.title = "Quay lại trang chủ";
+      backBtn.innerHTML = `
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span>Trang chủ</span>
+      `;
+      topbarActions.prepend(backBtn);
+    }
+
     // 1. Mobile Sidebar Drawer
     const hamburger = document.getElementById("empHamburger");
     const sidebar = document.getElementById("empSidebar");
@@ -176,6 +193,57 @@
     const closeLogoutModal = () => {
       logoutModal.hidden = true;
     };
+
+    // 5. Đồng bộ tên công ty và người phụ trách thật từ API (phủ toàn bộ 5 trang Employer)
+    const applyEmployerBranding = (profile) => {
+      if (!profile) return;
+      const companyName = (profile.company_name || "Doanh nghiệp").trim();
+      const contactName = (profile.contact_name || companyName || "Nhà tuyển dụng").trim();
+      const parts = contactName.split(/\s+/).filter(Boolean);
+      const initials = parts.length >= 2
+        ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+        : contactName.slice(0, 2).toUpperCase();
+
+      const companyEl = document.getElementById("employerCompanyName");
+      if (companyEl) companyEl.textContent = companyName;
+
+      document.querySelectorAll("#employerDisplayName, #topbarUserName, .emp-user-name, .emp-dropdown-info strong").forEach((el) => {
+        el.textContent = contactName;
+      });
+      document.querySelectorAll("#topbarAvatarInitials, .emp-avatar-circle, .emp-dropdown-avatar").forEach((el) => {
+        el.textContent = initials;
+      });
+      document.querySelectorAll(".emp-dropdown-info span").forEach((el) => {
+        el.textContent = `${companyName} · Tài khoản doanh nghiệp`;
+      });
+
+      const greetingHeader = document.getElementById("greetingHeader");
+      if (greetingHeader) greetingHeader.textContent = `Chào mừng trở lại, ${contactName}!`;
+      const greetingSub = document.querySelector(".dash-greeting-subtitle");
+      if (greetingSub) greetingSub.textContent = `Cùng tìm những nhân tố mới cho ${companyName}.`;
+    };
+
+    if (typeof AuthGuard !== "undefined" && typeof api !== "undefined") {
+      const user = AuthGuard.getUser();
+      if (user && user.role === "employer") {
+        const cacheKey = `careerhub_emp_shell_${user.id}`;
+        try {
+          const cached = sessionStorage.getItem(cacheKey);
+          if (cached) applyEmployerBranding(JSON.parse(cached));
+        } catch (_) {}
+
+        api.get("/employers/me").then((profile) => {
+          if (!profile) return;
+          applyEmployerBranding(profile);
+          try {
+            sessionStorage.setItem(cacheKey, JSON.stringify({
+              company_name: profile.company_name,
+              contact_name: profile.contact_name,
+            }));
+          } catch (_) {}
+        }).catch(() => {});
+      }
+    }
 
     document.getElementById("btnLogout")?.addEventListener("click", openLogoutModal);
     document.getElementById("empDropdownLogout")?.addEventListener("click", openLogoutModal);

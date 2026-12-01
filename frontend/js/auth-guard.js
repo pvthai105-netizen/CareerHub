@@ -80,12 +80,50 @@ const AuthGuard = {
     return user;
   },
 
+  // Ẩn/đổi các mục trên thanh Navbar theo đúng vai trò đang đăng nhập
+  syncRoleNavbar(user) {
+    const navMenu = document.querySelector(".student-nav-menu");
+    if (!navMenu || !user) return;
+
+    let links = null;
+    if (user.role === "employer") {
+      links = [
+        { href: "./home.html", label: "Trang chủ", id: "nav-home" },
+        { href: "./employer_dashboard.html", label: "Tổng quan NTD" },
+        { href: "./job_post.html", label: "Tin tuyển dụng" },
+        { href: "./employer_applications.html", label: "Ứng viên" },
+        { href: "./employer_profile.html", label: "Hồ sơ công ty" },
+      ];
+    } else if (user.role === "admin") {
+      links = [
+        { href: "./home.html", label: "Trang chủ", id: "nav-home" },
+        { href: "./admin_dashboard.html", label: "Tổng quan Admin" },
+        { href: "./admin.html", label: "Quản lý & Duyệt tin" },
+      ];
+    }
+
+    if (!links) return;
+    const isList = navMenu.tagName === "UL";
+    const currentFile = window.location.pathname.split("/").pop() || "home.html";
+    navMenu.innerHTML = links
+      .map((item) => {
+        const isActive = item.href.replace("./", "") === currentFile;
+        const activeClass = isActive ? " active" : "";
+        const idAttr = item.id ? ` id="${item.id}"` : "";
+        const anchor = `<a href="${item.href}"${idAttr} class="nav-link${activeClass}"${isActive ? ' aria-current="page"' : ""}>${item.label}</a>`;
+        return isList ? `<li>${anchor}</li>` : anchor;
+      })
+      .join("");
+  },
+
   // Tự động đồng bộ giao diện Navbar với trạng thái đăng nhập (Phương án A)
   renderNavbar() {
+    const user = this.getUser();
+    this.syncRoleNavbar(user);
+
     const navActions = document.querySelector(".nav-actions") || document.querySelector(".header-buttons");
     if (!navActions) return;
 
-    const user = this.getUser();
     if (user) {
       let displayName = user.role === "student" ? "Sinh viên" : user.role === "employer" ? "Nhà tuyển dụng" : "Quản trị";
       let initials = user.role === "student" ? "SV" : user.role === "employer" ? "NTD" : "AD";

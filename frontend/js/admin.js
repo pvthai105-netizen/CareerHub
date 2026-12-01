@@ -406,17 +406,30 @@ document.addEventListener("DOMContentLoaded", () => {
   // ============================================================
   function renderPagination(container, total, page, limit, onPageChange) {
     const totalPages = Math.ceil(total / limit) || 1;
+    container.replaceChildren();
     if (totalPages <= 1) {
-      container.innerHTML = "";
       return;
     }
 
-    let html = `
-      <button class="page-btn" ${page <= 1 ? "disabled" : ""} onclick="(${onPageChange})(${page - 1})">← Trước</button>
-      <span style="font-size: 13px; color: var(--muted); margin: 0 12px;">Trang <strong>${page}</strong> / ${totalPages} (Tổng ${total} mục)</span>
-      <button class="page-btn" ${page >= totalPages ? "disabled" : ""} onclick="(${onPageChange})(${page + 1})">Sau →</button>
-    `;
-    container.innerHTML = html;
+    const prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.className = "page-btn";
+    prevBtn.textContent = "← Trước";
+    prevBtn.disabled = page <= 1;
+    prevBtn.addEventListener("click", () => onPageChange(page - 1));
+
+    const info = document.createElement("span");
+    info.style.cssText = "font-size: 13px; color: var(--muted); margin: 0 12px;";
+    info.innerHTML = `Trang <strong>${page}</strong> / ${totalPages} (Tổng ${total} mục)`;
+
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "page-btn";
+    nextBtn.textContent = "Sau →";
+    nextBtn.disabled = page >= totalPages;
+    nextBtn.addEventListener("click", () => onPageChange(page + 1));
+
+    container.append(prevBtn, info, nextBtn);
   }
 
   // Khởi chạy nạp dữ liệu Tab 1 đầu tiên

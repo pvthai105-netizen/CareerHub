@@ -10,9 +10,21 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
-  const currentUser = typeof AuthGuard !== "undefined" && typeof AuthGuard.getUser === "function"
-    ? AuthGuard.getUser()
-    : null;
+  const DEFAULT_AVATAR_SRC = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='60' fill='%23F2EFF9'/%3E%3Ccircle cx='60' cy='46' r='20' fill='%238176B5'/%3E%3Cpath d='M24 104c4-20 18-30 36-30s32 10 36 30' fill='%238176B5'/%3E%3C/svg%3E";
+  let currentUser = null;
+  if (typeof AuthGuard !== "undefined") {
+    const existing = AuthGuard.getUser();
+    if (existing && existing.role === "employer") {
+      window.location.href = "employer_profile.html";
+      return;
+    }
+    if (existing && existing.role === "admin") {
+      window.location.href = "admin_dashboard.html";
+      return;
+    }
+    currentUser = AuthGuard.requireRoles(["student"]);
+    if (!currentUser) return;
+  }
   const STORAGE_KEY = currentUser?.id
     ? `careerhub_student_profile_${currentUser.id}`
     : "careerhub_student_profile";
@@ -219,9 +231,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if (previewAvatar) {
       const url = inputAvatarUrl.value.trim();
-      if (url) {
-        previewAvatar.src = url;
-      }
+      previewAvatar.src = url || DEFAULT_AVATAR_SRC;
     }
     if (previewJobType) {
       const selected = getSelectedJobType();
@@ -239,7 +249,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // Xử lý lỗi load ảnh đại diện
   if (previewAvatar) {
     previewAvatar.addEventListener("error", () => {
-      previewAvatar.src = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150";
+      if (previewAvatar.src !== DEFAULT_AVATAR_SRC) {
+        previewAvatar.src = DEFAULT_AVATAR_SRC;
+      }
     });
   }
 

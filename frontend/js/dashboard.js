@@ -308,13 +308,43 @@ const Dashboard = {
   // =========================================================================
   // 2. QUẢN TRỊ VIÊN (ADMIN DASHBOARD)
   // =========================================================================
-  async initAdminDashboard() {
+  async initAdminDashboard(selectedMonth = null) {
     const user = AuthGuard.requireRoles(["admin"]);
     if (!user) return;
     this.setupLogout();
 
+    const monthFilter = document.getElementById("adminMonthFilter");
+    if (monthFilter && monthFilter.options.length === 0) {
+      const now = new Date();
+      let y = now.getFullYear();
+      let m = now.getMonth() + 1;
+      for (let i = 0; i < 6; i += 1) {
+        const val = `${y}-${String(m).padStart(2, "0")}`;
+        const opt = document.createElement("option");
+        opt.value = val;
+        opt.textContent = `Tháng ${String(m).padStart(2, "0")}/${y}`;
+        monthFilter.appendChild(opt);
+        m -= 1;
+        if (m === 0) {
+          m = 12;
+          y -= 1;
+        }
+      }
+      if (!monthFilter.dataset.bound) {
+        monthFilter.dataset.bound = "1";
+        monthFilter.addEventListener("change", () => {
+          this.initAdminDashboard(monthFilter.value);
+        });
+      }
+    }
+
+    const activeMonth = selectedMonth || (monthFilter ? monthFilter.value : null);
+
     try {
-      const data = await api.get("/dashboard/admin");
+      const endpoint = activeMonth
+        ? `/dashboard/admin?month=${encodeURIComponent(activeMonth)}`
+        : "/dashboard/admin";
+      const data = await api.get(endpoint);
 
       // 1. Render User & Job Stats
       const uStats = data.user_stats || {};

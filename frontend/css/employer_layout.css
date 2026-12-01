@@ -304,6 +304,18 @@ body.emp-drawer-open {
   background-color: var(--bg);
 }
 
+.emp-main > main,
+.emp-main > .main-content,
+.emp-main > .employer-applications-page,
+.emp-main > .page-body,
+.emp-main > .content {
+  width: 100% !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  padding: 28px 32px !important;
+  box-sizing: border-box !important;
+}
+
 .emp-topbar {
   height: var(--emp-topbar-height);
   min-height: var(--emp-topbar-height);
@@ -345,6 +357,29 @@ body.emp-drawer-open {
 .emp-hamburger-btn:hover {
   background: var(--info-bg);
   border-color: var(--accent);
+}
+
+.emp-back-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: var(--transition);
+}
+
+.emp-back-home-btn:hover {
+  background: var(--info-bg);
+  border-color: var(--accent);
+  color: var(--indigo);
 }
 
 .emp-topbar-breadcrumb {

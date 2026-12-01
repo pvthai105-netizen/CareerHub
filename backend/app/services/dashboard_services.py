@@ -314,9 +314,45 @@ def get_employer_dashboard_data(db: Session, current_user: User) -> EmployerDash
 # ==============================================================================
 # 3. THỐNG KÊ DASHBOARD TOÀN HỆ THỐNG CHO ADMIN
 # ==============================================================================
-def get_admin_dashboard_data(db: Session, current_user: User) -> AdminDashboardResponse:
-    # 1. GROUP BY: Tổng người dùng phân theo vai trò
-    roles_raw = db.query(User.role, func.count(User.id)).group_by(User.role).all()
+def _build_recent_months(end_year: int, end_month: int, count: int = 6) -> List[str]:
+    """Sinh danh sách `count` tháng liên tiếp (YYYY-MM) kết thúc tại (end_year, end_month)."""
+    months: List[str] = []
+    year, month = end_year, end_month
+    for _ in range(count):
+        months.append(f"{year:04d}-{month:02d}")
+        month -= 1
+        if month == 0:
+            month = 12
+            year -= 1
+    months.reverse()
+    return months
+
+
+def get_admin_dashboard_data(
+    db: Session,
+    current_user: User,
+    month: Optional[str] = None,
+) -> AdminDashboardResponse:
+    today = date.today()
+    if month:
+        parts = month.split("-")
+        sel_year, sel_month = int(parts[0]), int(parts[1])
+        if not (1 <= sel_month <= 12):
+            sel_year, sel_month = today.year, today.month
+    else:
+        sel_year, sel_month = today.year, today.month
+
+    next_year = sel_year + 1 if sel_month == 12 else sel_year
+    next_month = 1 if sel_month == 12 else sel_month + 1
+    cutoff_dt = datetime(next_year, next_month, 1, 0, 0, 0)
+
+    # 1. GROUP BY: Tổng người dùng phân theo vai trò (tính đến hết tháng đang chọn)
+    roles_raw = (
+        db.query(User.role, func.count(User.id))
+        .filter(User.created_at < cutoff_dt)
+        .group_by(User.role)
+        .all()
+    )
     user_map = {"student": 0, "employer": 0, "admin": 0}
     total_users = 0
     for r_val, count in roles_raw:
@@ -331,8 +367,13 @@ def get_admin_dashboard_data(db: Session, current_user: User) -> AdminDashboardR
         admins_count=user_map.get("admin", 0),
     )
 
-    # 2. GROUP BY: Tổng tin tuyển dụng phân theo trạng thái
-    jobs_raw = db.query(Job.status, func.count(Job.job_id)).group_by(Job.status).all()
+    # 2. GROUP BY: Tổng tin tuyển dụng phân theo trạng thái (tính đến hết tháng đang chọn)
+    jobs_raw = (
+        db.query(Job.status, func.count(Job.job_id))
+        .filter(Job.created_at < cutoff_dt)
+        .group_by(Job.status)
+        .all()
+    )
     job_map: Dict[str, int] = {}
     total_jobs = 0
     for st_val, count in jobs_raw:
@@ -347,11 +388,15 @@ def get_admin_dashboard_data(db: Session, current_user: User) -> AdminDashboardR
         draft_jobs=job_map.get("DRAFT", 0),
     )
 
-    # 3. Tổng lượt ứng tuyển trên toàn hệ thống
-    total_applications = db.query(func.count(Application.id)).scalar() or 0
+    # 3. Tổng lượt ứng tuyển trên toàn hệ thống (tính đến hết tháng đang chọn)
+    total_applications = (
+        db.query(func.count(Application.id))
+        .filter(Application.applied_at < cutoff_dt)
+        .scalar()
+        or 0
+    )
 
     # 4. GROUP BY: Tin tuyển dụng mới theo ngày (7 ngày gần nhất)
-    today = date.today()
     date_list = [(today - timedelta(days=i)) for i in range(6, -1, -1)]
     date_strings = [d.strftime("%Y-%m-%d") for d in date_list]
 
@@ -361,7 +406,7 @@ def get_admin_dashboard_data(db: Session, current_user: User) -> AdminDashboardR
             func.date(Job.created_at).label("job_date"),
             func.count(Job.job_id).label("count"),
         )
-        .filter(Job.created_at >= min_start_datetime)
+        .filter(Job.created_at >= min_start_datetime, Job.created_at < cutoff_dt)
         .group_by(func.date(Job.created_at))
         .all()
     )
@@ -372,23 +417,33 @@ def get_admin_dashboard_data(db: Session, current_user: User) -> AdminDashboardR
         for d_str in date_strings
     ]
 
-    # 5. GROUP BY: Tăng trưởng người dùng mới theo tháng (6 tháng gần nhất cho MySQL)
-    month_expr = func.date_format(User.created_at, "%Y-%m")
+    # 5. GROUP BY: Tăng trưởng người dùng mới theo tháng (đủ 6 tháng gần nhất, điền 0 cho tháng trống)
+    month_list = _build_recent_months(sel_year, sel_month, count=6)
+    first_month_parts = month_list[0].split("-")
+    min_month_dt = datetime(int(first_month_parts[0]), int(first_month_parts[1]), 1, 0, 0, 0)
+
+    is_sqlite = db.bind is not None and db.bind.dialect.name == "sqlite"
+    month_expr = (
+        func.strftime("%Y-%m", User.created_at)
+        if is_sqlite
+        else func.date_format(User.created_at, "%Y-%m")
+    )
 
     user_growth_raw = (
         db.query(
             month_expr.label("month"),
             func.count(User.id).label("count"),
         )
+        .filter(User.created_at >= min_month_dt, User.created_at < cutoff_dt)
         .group_by(month_expr)
         .order_by("month")
-        .limit(6)
         .all()
     )
 
+    growth_dict = {str(row.month): row.count for row in user_growth_raw}
     user_growth = [
-        DateCountItem(date=str(row.month), count=row.count)
-        for row in user_growth_raw
+        DateCountItem(date=m_str, count=growth_dict.get(m_str, 0))
+        for m_str in month_list
     ]
 
     # 6. Hoạt động gần đây của hệ thống
