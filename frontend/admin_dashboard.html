@@ -67,6 +67,10 @@
         </div>
 
         <div class="dash-topbar-actions">
+          <a href="home.html" class="btn btn-outline" style="height: 36px; padding: 0 12px; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
+            <span aria-hidden="true">←</span>
+            <span>Trang chủ</span>
+          </a>
           <button type="button" class="dash-icon-btn" title="Thông báo" aria-label="Thông báo">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
@@ -93,9 +97,8 @@
             <h1 class="dash-greeting-title">Tổng quan hệ thống</h1>
             <p class="dash-greeting-subtitle">Dữ liệu tổng hợp thời gian thực · Cập nhật mới nhất từ cơ sở dữ liệu.</p>
           </div>
-          <div class="dash-select" style="display: flex; align-items: center; justify-content: center; min-width: 150px; background-color: var(--surface);">
-            Tháng 11/2026
-          </div>
+          <select id="adminMonthFilter" class="dash-select" aria-label="Chọn tháng thống kê" style="min-width: 155px; background-color: var(--surface); cursor: pointer;">
+          </select>
         </div>
 
         <!-- 4 KPI Cards -->
@@ -233,9 +236,9 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/api.js"></script>
-  <script src="js/auth-guard.js"></script>
-  <script src="js/dashboard.js"></script>
+  <script src="js/api.js?v=20261203"></script>
+  <script src="js/auth-guard.js?v=20261203"></script>
+  <script src="js/dashboard.js?v=20261203"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       Dashboard.initAdminDashboard();

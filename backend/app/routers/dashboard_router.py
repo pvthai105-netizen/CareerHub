@@ -1,5 +1,5 @@
 from typing import List
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
@@ -168,6 +168,7 @@ def api_get_employer_dashboard(
     summary="Thống kê dashboard toàn hệ thống cho admin",
 )
 def api_get_admin_dashboard(
+    month: str | None = Query(None, pattern=r"^\d{4}-\d{2}$", description="Lọc theo tháng (YYYY-MM)"),
     db: Session = Depends(deps.get_db),
     current_user: User = Depends(deps.require_roles(Role.admin)),
 ):
@@ -180,4 +181,4 @@ def api_get_admin_dashboard(
     - GROUP BY tăng trưởng người dùng mới theo tháng.
     - Danh sách hoạt động gần đây của hệ thống.
     """
-    return get_admin_dashboard_data(db, current_user)
+    return get_admin_dashboard_data(db, current_user, month=month)

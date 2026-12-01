@@ -724,15 +724,23 @@ function renderDetail(id) {
       </div>
 
       <div class="detail-buttons">
-        <button class="btn"
-          onclick="alert('Bạn đã bấm Ứng tuyển (bản demo).')">
-          Ứng tuyển ngay
-        </button>
-
-        <button class="btn btn-outline"
-          onclick="toggleSave(${job.id})">
-          ${saveText}
-        </button>
+        ${(() => {
+          const role = typeof AuthGuard !== "undefined" ? AuthGuard.getUser()?.role : null;
+          if (role === "employer" || role === "admin") {
+            return `<span class="chip" style="background:#f2eff9;color:#6255a5;">Chế độ xem trước (chỉ Sinh viên mới có thể ứng tuyển)</span>`;
+          }
+          const applyHref = role === "student"
+            ? `my_applications.html?job_id=${job.id}`
+            : `login.html`;
+          return `
+            <a class="btn" href="${applyHref}" style="text-decoration:none;display:inline-flex;align-items:center;">
+              Ứng tuyển ngay
+            </a>
+            <button class="btn btn-outline" onclick="toggleSave(${job.id})">
+              ${saveText}
+            </button>
+          `;
+        })()}
       </div>
     </section>
 
@@ -809,13 +817,17 @@ function route() {
   // Hiện hoặc ẩn trang chi tiết.
   document.getElementById("page-detail").hidden = page !== "detail";
 
-  // Đánh dấu menu trang chủ đang được chọn.
-  document.getElementById("nav-home").className =
-    page === "home" ? "active" : "";
+  // Đánh dấu menu trang chủ đang được chọn (kiểm tra tồn tại vì Employer/Admin ẩn #nav-jobs).
+  const navHome = document.getElementById("nav-home");
+  if (navHome) {
+    navHome.classList.toggle("active", page === "home");
+  }
 
   // Đánh dấu menu tìm việc đang được chọn.
-  document.getElementById("nav-jobs").className =
-    page !== "home" ? "active" : "";
+  const navJobs = document.getElementById("nav-jobs");
+  if (navJobs) {
+    navJobs.classList.toggle("active", page !== "home");
+  }
 
   // Nếu đang ở trang chủ thì gọi renderHome().
   if (page === "home") {

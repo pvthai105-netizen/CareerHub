@@ -6,7 +6,7 @@
   <title>Dashboard Doanh Nghiệp – CareerHub</title>
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/dashboard.css" />
-  <link rel="stylesheet" href="css/employer_layout.css" />
+  <link rel="stylesheet" href="css/employer_layout.css?v=20261202" />
   <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
@@ -25,7 +25,7 @@
         <div class="emp-company-section">
           <div class="emp-sidebar-label">NHÀ TUYỂN DỤNG</div>
           <div class="emp-company-card">
-            <span class="emp-company-name" id="employerCompanyName">LUMINA STUDIO</span>
+            <span class="emp-company-name" id="employerCompanyName">Doanh nghiệp</span>
             <span class="emp-company-role">Tài khoản doanh nghiệp</span>
           </div>
         </div>
@@ -81,15 +81,6 @@
                 <span class="emp-nav-text">Hồ sơ công ty</span>
               </a>
             </li>
-            <li class="emp-nav-item">
-              <a href="chat.html">
-                <span class="emp-nav-num">05</span>
-                <svg class="emp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                </svg>
-                <span class="emp-nav-text">Trợ lý AI</span>
-              </a>
-            </li>
           </ul>
         </nav>
       </div>
@@ -141,8 +132,8 @@
 
           <div class="emp-user-menu" id="empUserMenu">
             <button type="button" class="emp-user-chip" id="userProfileChip" aria-haspopup="menu" aria-expanded="false">
-              <span class="emp-avatar-circle" aria-hidden="true">LP</span>
-              <span class="emp-user-name" id="employerDisplayName">Lan Phương</span>
+              <span class="emp-avatar-circle" aria-hidden="true">ND</span>
+              <span class="emp-user-name" id="employerDisplayName">Nhà tuyển dụng</span>
               <svg class="emp-user-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="6 9 12 15 18 9"></polyline>
               </svg>
@@ -150,10 +141,10 @@
 
             <div class="emp-user-dropdown" id="empUserDropdown" role="menu" aria-labelledby="userProfileChip" hidden>
               <div class="emp-dropdown-header">
-                <div class="emp-dropdown-avatar" aria-hidden="true">LP</div>
+                <div class="emp-dropdown-avatar" aria-hidden="true">ND</div>
                 <div class="emp-dropdown-info">
-                  <strong>Lan Phương</strong>
-                  <span>LUMINA STUDIO · Tài khoản doanh nghiệp</span>
+                  <strong>Nhà tuyển dụng</strong>
+                  <span>Tài khoản doanh nghiệp</span>
                 </div>
               </div>
               <div class="emp-dropdown-divider"></div>
@@ -161,7 +152,6 @@
               <a href="job_post.html" class="emp-dropdown-item" role="menuitem">Tin tuyển dụng</a>
               <a href="employer_applications.html" class="emp-dropdown-item" role="menuitem">Ứng viên</a>
               <a href="employer_profile.html" class="emp-dropdown-item" role="menuitem">Hồ sơ công ty</a>
-              <a href="chat.html" class="emp-dropdown-item" role="menuitem">Trợ lý AI</a>
               <div class="emp-dropdown-divider"></div>
               <button type="button" class="emp-dropdown-item emp-dropdown-logout" id="empDropdownLogout" role="menuitem">
                 <span>Đăng xuất</span>
@@ -183,8 +173,8 @@
         <!-- Welcome Banner & CTA -->
         <div class="dash-header-section">
           <div>
-            <h1 class="dash-greeting-title" id="greetingHeader">Chào buổi sáng, Phương!</h1>
-            <p class="dash-greeting-subtitle">Cùng tìm những nhân tố mới cho Lumina Studio.</p>
+            <h1 class="dash-greeting-title" id="greetingHeader">Chào mừng trở lại!</h1>
+            <p class="dash-greeting-subtitle">Quản lý tin tuyển dụng và theo dõi ứng viên hiệu quả.</p>
           </div>
           <a href="job_post.html" class="dash-btn-primary">
             <span aria-hidden="true">+</span>
@@ -341,10 +331,10 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/api.js"></script>
-  <script src="js/auth-guard.js"></script>
-  <script src="js/employer_layout.js"></script>
-  <script src="js/dashboard.js"></script>
+  <script src="js/api.js?v=20261202"></script>
+  <script src="js/auth-guard.js?v=20261202"></script>
+  <script src="js/employer_layout.js?v=20261202"></script>
+  <script src="js/dashboard.js?v=20261202"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       Dashboard.initEmployerDashboard();
