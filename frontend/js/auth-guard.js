@@ -116,6 +116,144 @@ const AuthGuard = {
       .join("");
   },
 
+  // Modal xác nhận đăng xuất dùng chung (giống giao diện Employer)
+  confirmLogout(redirectUrl = "login.html?logout=1") {
+    const styleId = "ch-logout-modal-styles";
+    if (!document.getElementById(styleId)) {
+      const style = document.createElement("style");
+      style.id = styleId;
+      style.textContent = `
+        .ch-modal-overlay[hidden] { display: none; }
+        .ch-modal-overlay {
+          position: fixed;
+          inset: 0;
+          background: rgba(41, 38, 66, 0.45);
+          backdrop-filter: blur(2px);
+          z-index: 9999;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 16px;
+          font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        .ch-modal-card {
+          width: 100%;
+          max-width: 390px;
+          background: #FFFFFF;
+          border: 1px solid #E8E5F0;
+          border-radius: 16px;
+          padding: 26px 24px;
+          text-align: center;
+          box-shadow: 0 12px 32px rgba(41, 38, 66, 0.16);
+        }
+        .ch-modal-icon {
+          width: 48px;
+          height: 48px;
+          border-radius: 50%;
+          background: #FCEBEB;
+          color: #B83A3A;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 20px;
+          font-weight: 700;
+          margin: 0 auto 14px;
+        }
+        .ch-modal-title {
+          font-size: 18px;
+          font-weight: 700;
+          color: #292642;
+          margin: 0 0 8px;
+        }
+        .ch-modal-desc {
+          font-size: 13.5px;
+          line-height: 1.5;
+          color: #77738B;
+          margin: 0 0 22px;
+        }
+        .ch-modal-actions {
+          display: flex;
+          gap: 10px;
+          justify-content: center;
+        }
+        .ch-modal-btn-confirm {
+          flex: 1;
+          padding: 10px 16px;
+          border-radius: 10px;
+          border: none;
+          background: #D97979;
+          color: #FFFFFF;
+          font-size: 13.5px;
+          font-weight: 600;
+          cursor: pointer;
+        }
+        .ch-modal-btn-confirm:hover { background: #B83A3A; }
+        .ch-modal-btn-cancel {
+          flex: 1;
+          padding: 10px 16px;
+          border-radius: 10px;
+          border: 1px solid #E8E5F0;
+          background: #FFFFFF;
+          color: #292642;
+          font-size: 13.5px;
+          font-weight: 600;
+          cursor: pointer;
+        }
+        .ch-modal-btn-cancel:hover { background: #F8F7FC; }
+      `;
+      document.head.appendChild(style);
+    }
+
+    let modal = document.getElementById("chLogoutModal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "chLogoutModal";
+      modal.className = "ch-modal-overlay";
+      modal.setAttribute("role", "dialog");
+      modal.setAttribute("aria-modal", "true");
+      modal.setAttribute("aria-labelledby", "chLogoutModalLabel");
+      modal.hidden = true;
+      modal.innerHTML = `
+        <div class="ch-modal-card">
+          <div class="ch-modal-icon" aria-hidden="true">!</div>
+          <h2 class="ch-modal-title" id="chLogoutModalLabel">Xác nhận đăng xuất?</h2>
+          <p class="ch-modal-desc">Bạn có chắc chắn muốn kết thúc phiên đăng nhập hiện tại?</p>
+          <div class="ch-modal-actions">
+            <button type="button" class="ch-modal-btn-confirm" id="chConfirmLogoutBtn">Đăng xuất ngay</button>
+            <button type="button" class="ch-modal-btn-cancel" id="chCancelLogoutBtn">Hủy bỏ</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+
+      const closeModal = () => {
+        modal.hidden = true;
+      };
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.getElementById("chCancelLogoutBtn")?.addEventListener("click", closeModal);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !modal.hidden) closeModal();
+      });
+    }
+
+    const confirmBtn = document.getElementById("chConfirmLogoutBtn");
+    if (confirmBtn) {
+      confirmBtn.onclick = () => {
+        if (typeof Auth !== "undefined" && typeof Auth.clear === "function") {
+          Auth.clear();
+        } else {
+          localStorage.removeItem("careerhub_token");
+        }
+        window.location.href = redirectUrl;
+      };
+    }
+
+    modal.hidden = false;
+    confirmBtn?.focus();
+  },
+
   // Tự động đồng bộ giao diện Navbar với trạng thái đăng nhập (Phương án A)
   renderNavbar() {
     const user = this.getUser();
@@ -174,8 +312,7 @@ const AuthGuard = {
       const btnLogout = document.getElementById("btn-navbar-logout");
       if (btnLogout) {
         btnLogout.addEventListener("click", () => {
-          Auth.clear();
-          window.location.href = "login.html?logout=1";
+          this.confirmLogout("login.html?logout=1");
         });
       }
     }
