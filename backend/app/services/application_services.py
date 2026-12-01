@@ -13,6 +13,7 @@ from app.models.job import Job
 from app.models.notifications import Notification
 from app.models.user import Role, User
 from app.models.student_profiles import StudentProfile
+from app.services.email_service import send_status_change_email
 
 
 MAX_CV_SIZE = 5 * 1024 * 1024
@@ -236,6 +237,10 @@ def update_application_status(
     if application is None:
         raise HTTPException(status_code=404, detail="Không tìm thấy đơn ứng tuyển")
 
+    previous_status = application.status
+    if previous_status == new_status:
+        return application
+
     allowed_transitions = {
         ApplicationStatus.pending: {ApplicationStatus.interview, ApplicationStatus.rejected},
         ApplicationStatus.interview: {ApplicationStatus.accepted, ApplicationStatus.rejected},
@@ -243,7 +248,6 @@ def update_application_status(
     if new_status not in allowed_transitions.get(application.status, set()):
         raise HTTPException(status_code=409, detail="Không thể chuyển đơn sang trạng thái này")
 
-    previous_status = application.status
     application.status = new_status
     db.add(Notification(
         user_id=application.student_id,
@@ -252,6 +256,25 @@ def update_application_status(
     ))
     db.commit()
     db.refresh(application)
+
+    # Send email notification to student (non-blocking, best effort)
+    try:
+        student = db.query(User).filter(User.id == application.student_id).first()
+        if student and student.email:
+            student_name = student.email.split("@")[0]
+            if student.student_profile and student.student_profile.full_name:
+                student_name = student.student_profile.full_name
+            send_status_change_email(
+                student_email=student.email,
+                student_name=student_name,
+                job_title=application.job.title,
+                previous_status=previous_status.value,
+                new_status=new_status.value,
+            )
+    except Exception:
+        # Log error but don't fail the status update
+        pass
+
     return application
 
 
