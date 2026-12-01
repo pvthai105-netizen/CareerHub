@@ -700,27 +700,7 @@ if (selectors.createBtn) {
   });
 }
 
-// XỬ LÝ ĐĂNG XUẤT
-const logoutBtn = document.querySelector(".logout-link");
-const confirmLogoutBtn = document.querySelector("#confirmLogoutBtn");
-
-const logoutModalElement = document.querySelector("#logoutModal");
-
-if (logoutBtn && logoutModalElement && confirmLogoutBtn) {
-  const logoutModal = new bootstrap.Modal(logoutModalElement);
-
-  // Bấm đăng xuất ở sidebar -> mở popup
-  logoutBtn.addEventListener("click", function (event) {
-    event.preventDefault();
-    logoutModal.show();
-  });
-
-  // Xác nhận đăng xuất
-  confirmLogoutBtn.addEventListener("click", function () {
-    Auth.clear();
-    window.location.href = "./login.html";
-  });
-}
+// Đăng xuất được xử lý thống nhất bởi js/employer_layout.js
 
 /**
  * Khởi chạy trang.

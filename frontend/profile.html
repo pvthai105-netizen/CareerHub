@@ -9,29 +9,30 @@
     <link rel="stylesheet" href="css/style.css" />
     <!-- CSS dành riêng cho trang Cập nhật hồ sơ (Task T02D210) -->
     <link rel="stylesheet" href="css/profile.css" />
+  <link rel="stylesheet" href="css/student_navbar.css" />
   </head>
   <body>
     <!-- ====================================================================
        1. HEADER DÙNG CHUNG (Chuẩn Nhóm 4 CareerHub)
        ==================================================================== -->
-    <header class="site-header">
-      <div class="container site-navbar">
+    <header class="site-header student-site-header">
+      <div class="container site-navbar student-site-navbar">
         <a href="home.html" class="brand-logo" title="CareerHub">
           <img src="logoCHT-Photoroom.png" alt="CareerHub Logo" />
         </a>
 
         <!-- Menu điều hướng chính -->
-        <ul class="nav-menu">
+        <ul class="nav-menu student-nav-menu">
           <li><a href="home.html" class="nav-link">Trang chủ</a></li>
-          <li><a href="home.html#jobs" class="nav-link">Tìm việc </a></li>
-          <li><a href="./student_dashboard.html" class="nav-link">Việc làm của tôi</a></li>
-          <li><a href="profile.html" class="nav-link active">Hồ sơ cá nhân</a></li>
+          <li><a href="home.html#/jobs" class="nav-link">Tìm việc</a></li>
+          <li><a href="student_dashboard.html" class="nav-link">Việc làm của tôi</a></li>
+          <li><a href="profile.html" class="nav-link active" aria-current="page">Hồ sơ cá nhân</a></li>
           <li><a href="my_applications.html" class="nav-link">Đơn ứng tuyển</a></li>
           <li><a href="chat.html" class="nav-link" id="nav-ai-assistant">Trợ lý AI</a></li>
         </ul>
 
         <!-- Nút tài khoản -->
-        <div class="nav-actions">
+        <div class="nav-actions student-nav-actions">
           <a href="home.html" class="btn btn-outline">Về trang chủ</a>
           <a href="login.html" class="btn btn-primary" id="btn-header-auth">Đăng nhập</a>
         </div>

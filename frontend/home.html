@@ -7,21 +7,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="images/logo.png">
   <link rel="stylesheet" href="./css/home.css">
+  <link rel="stylesheet" href="css/student_navbar.css" />
 </head>
 <body>
 
   <!-- ===== HEADER (dùng chung cho mọi trang) ===== -->
-  <header class="header">
-    <div class="container header-inner">
-      <a href="./home.html" class="logo"><img src="./logoCHT-Photoroom.png" alt="Career Hub"></a>
-      <nav class="nav">
+  <header class="header site-header student-site-header">
+    <div class="container header-inner student-site-navbar">
+      <a href="./home.html" class="logo brand-logo"><img src="./logoCHT-Photoroom.png" alt="Career Hub"></a>
+      <nav class="nav student-nav-menu" aria-label="Điều hướng chính">
         <a href="./home.html" id="nav-home">Trang chủ</a>
-        <a href="#/jobs" id="nav-jobs">Tìm việc</a>
+        <a href="./home.html#/jobs" id="nav-jobs">Tìm việc</a>
         <a href="./student_dashboard.html" id="nav-dashboard">Việc làm của tôi</a>
         <a href="./my_applications.html" id="nav-applications">Nộp đơn</a>
         <a href="./chat.html">Trợ lý AI</a>
       </nav>
-      <div class="header-buttons">
+      <div class="header-buttons nav-actions student-nav-actions">
         <a href="./login.html" class="btn btn-outline" style="text-decoration:none; display:inline-flex; align-items:center;">Đăng nhập</a>
         <a href="./register.html" class="btn" style="text-decoration:none; display:inline-flex; align-items:center;">Đăng ký</a>
       </div>

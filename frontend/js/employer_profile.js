@@ -129,11 +129,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         logoPreview.src = data.logo_url;
       }
 
-      // Tên hiển thị trên Preview & Sidebar
+      // Tên hiển thị trên Preview (giữ thống nhất LUMINA STUDIO trên Sidebar chung)
       const name = data.company_name || "LUMINA STUDIO";
-      previewCompanyName.textContent = name;
-      sidebarCompanyName.textContent = name;
-      userDisplayEmail.textContent = data.email || "";
+      if (previewCompanyName) previewCompanyName.textContent = name;
+      if (userDisplayEmail) userDisplayEmail.textContent = data.email || "";
 
       // Gắn link nút xem trang công khai
       btnViewPublic.href = `company_detail.html?id=${data.id}`;
@@ -245,8 +244,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     try {
       const updated = await api.put("/employers/me", payload);
       showToast("Thành công", "Đã lưu thông tin hồ sơ doanh nghiệp!");
-      previewCompanyName.textContent = updated.company_name;
-      sidebarCompanyName.textContent = updated.company_name;
+      if (previewCompanyName) previewCompanyName.textContent = updated.company_name;
       calculateProgress();
     } catch (err) {
       showToast("Lỗi lưu hồ sơ", err.message, true);
