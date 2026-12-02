@@ -1,4 +1,5 @@
-:root {   /* :root giống như một nơi lưu các cấu hình chung của giao diện để những phần CSS khác có thể sử dụng lại */
+:root {
+  /* :root giống như một nơi lưu các cấu hình chung của giao diện để những phần CSS khác có thể sử dụng lại */
   --bg-page: #F8F7FC;
   --bg-card: #FFFFFF;
   --color-primary: #6255A5;
@@ -14,15 +15,18 @@
   --color-draft-text: #6255A5;
   --color-closed-bg: #EAE9F2;
   --color-closed-text: #7A788E;
-  --sidebar-width: 204px;
+  --sidebar-width: 240px;
   --header-height: 48px;
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -44,18 +48,27 @@ html, body {
 
 /* SIDEBAR (Fixed 204px on desktop, full height) */
 .sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+
   width: var(--sidebar-width);
   min-width: var(--sidebar-width);
+  height: 100vh;
+  min-height: 100vh;
+
+  overflow-y: auto;
   flex-shrink: 0;
+
   background: var(--bg-card);
   border-right: 1px solid var(--color-border);
+
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+
   padding: 20px 14px 20px 16px;
-  min-height: 100vh;
-  position: sticky;
-  top: 0;
   z-index: 100;
 }
 
@@ -221,6 +234,9 @@ html, body {
 .main-area {
   flex: 1;
   min-width: 0;
+  width: calc(100% - var(--sidebar-width));
+  margin-left: var(--sidebar-width);
+
   display: flex;
   flex-direction: column;
   background-color: var(--bg-page);
@@ -229,13 +245,16 @@ html, body {
 
 /* Header: 48px height, 3 equal columns */
 .header {
-  height: var(--header-height);
+  height: 69px;
   min-height: var(--header-height);
   background: var(--bg-card);
   border-bottom: 1px solid var(--color-border);
+
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
+  gap: 12px;
+
   padding: 0 28px;
   width: 100%;
   position: sticky;
@@ -244,7 +263,8 @@ html, body {
 }
 
 .hamburger-btn {
-  display: none; /* hidden on desktop */
+  display: none;
+  /* hidden on desktop */
   background: none;
   border: none;
   font-size: 20px;
@@ -270,7 +290,7 @@ html, body {
 }
 
 .header-center {
-  justify-content: center;
+  justify-content: end;
 }
 
 .header-right {
@@ -348,10 +368,13 @@ html, body {
 /* MAIN CONTENT */
 .main-content {
   flex: 1;
-  padding: 28px 32px 48px;
-  max-width: 1240px;
   width: 100%;
+  max-width: none;
+  min-width: 0;
+
+  padding: 28px 32px 48px;
   background: var(--bg-page);
+
   display: flex;
   flex-direction: column;
 }
@@ -518,11 +541,14 @@ html, body {
   border: 1px solid #E8E5F0;
   border-radius: 14px;
   overflow: hidden;
-  margin-bottom: 20px;
+
   width: 100%;
   max-width: 100%;
-  margin-right: 0;
+  min-width: 0;
+
+  margin: 0 0 20px;
   padding: 0;
+
   box-shadow: 0 1px 3px rgba(41, 38, 66, 0.04);
 }
 
@@ -535,24 +561,55 @@ html, body {
   width: 100%;
   min-width: 720px;
   border-collapse: collapse;
-  text-align: left;
-  table-layout: fixed; /* fixed layout for column control */
+  table-layout: fixed;
 }
 
 /* Column width definitions (sum = 100%) */
-.job-table th:nth-child(1), .job-table td:nth-child(1) { width: 28%; }
-.job-table th:nth-child(2), .job-table td:nth-child(2) { width: 13%; }
-.job-table th:nth-child(3), .job-table td:nth-child(3) { width: 13%; }
-.job-table th:nth-child(4), .job-table td:nth-child(4) { width: 11%; }
-.job-table th:nth-child(5), .job-table td:nth-child(5) { width: 15%; }
-.job-table th:nth-child(6), .job-table td:nth-child(6) { width: 20%; }
+.job-table th:nth-child(1),
+.job-table td:nth-child(1) {
+  width: 43%;
+  text-align: left;
+}
+
+.job-table th:nth-child(2),
+.job-table td:nth-child(2) {
+  width: 20%;
+  text-align: center;
+}
+
+.job-table th:nth-child(3),
+.job-table td:nth-child(3) {
+  width: 20%;
+  text-align: center;
+}
+
+.job-table th:nth-child(4),
+.job-table td:nth-child(4) {
+  width: 13%;
+  text-align: center;
+}
+
+.job-table th:nth-child(5),
+.job-table td:nth-child(5) {
+  width: 25%;
+  text-align: center;
+}
+
+.job-table th:nth-child(6),
+.job-table td:nth-child(6) {
+  width: 20%;
+  text-align: left;
+  padding-left: 40px;
+}
 
 /* Ensure cells handle overflow */
-.job-table th, .job-table td {
+.job-table th,
+.job-table td {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  padding: 8px 12px; /* tighter padding */
+  padding: 8px 12px;
+  /* tighter padding */
 }
 
 .job-table thead {
@@ -562,7 +619,7 @@ html, body {
 
 .job-table th {
   padding: 12px 16px;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--color-muted);
   letter-spacing: 0.4px;
@@ -571,7 +628,7 @@ html, body {
 
 .job-table td {
   padding: 14px 16px;
-  font-size: 13px;
+  font-size: 15px;
   border-bottom: 1px solid var(--color-table-border);
   vertical-align: middle;
 }
@@ -581,25 +638,25 @@ html, body {
 }
 
 .job-name {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--color-text);
   margin-bottom: 2px;
 }
 
 .job-category {
-  font-size: 11px;
+  font-size: 15px;
   color: var(--color-muted);
 }
 
 .text-date {
   color: #6E6C80;
-  font-size: 12px;
+  font-size: 14px;
   white-space: nowrap;
 }
 
 .text-candidates {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--color-text);
 }
@@ -609,7 +666,7 @@ html, body {
   display: inline-block;
   padding: 4px 10px;
   border-radius: 6px;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -637,7 +694,7 @@ html, body {
 .action-btn {
   color: #6E6C80;
   text-decoration: none;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   margin-right: 10px;
   transition: color 0.15s ease;
@@ -747,26 +804,21 @@ html, body {
 @media (max-width: 991.98px) {
   .hamburger-btn {
     display: inline-flex;
-    margin-right: 0;
   }
 
   .sidebar {
-    position: fixed;
-    top: 0;
     left: calc(-1 * var(--sidebar-width));
-    width: var(--sidebar-width);
-    height: 100vh;
     z-index: 999;
-    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.1);
-    transition: left 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: left 0.25s ease;
   }
 
   .sidebar.open {
     left: 0;
   }
 
-  body.drawer-open {
-    overflow: hidden;
+  .main-area {
+    margin-left: 0;
+    width: 100%;
   }
 
   .header {
@@ -775,6 +827,19 @@ html, body {
 
   .main-content {
     padding: 20px 16px;
+  }
+
+  .job-table {
+    table-layout: auto;
+    min-width: 1000px;
+  }
+
+  .job-table th,
+  .job-table td {
+      white-space: nowrap;
+      overflow: visible;
+      text-overflow: clip;
+      max-width: none;
   }
 }
 
