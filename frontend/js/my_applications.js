@@ -26,6 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const STATUS_LABELS = {
     pending: { label: "Chờ", className: "status-pending" },
     reviewed: { label: "Đã xem", className: "status-reviewed" },
+    interview: { label: "Phỏng vấn", className: "status-interview" },
     accepted: { label: "Được nhận", className: "status-accepted" },
     rejected: { label: "Từ chối", className: "status-rejected" },
     withdrawn: { label: "Đã rút", className: "status-withdrawn" },
