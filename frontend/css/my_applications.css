@@ -392,6 +392,7 @@
 
 .status-pending { color: #9b6a1e; background: #fff4df; }
 .status-reviewed { color: #6255a5; background: #efecfa; }
+.status-interview { color: #554796; background: #edebfa; }
 .status-accepted { color: #397a54; background: #e8f5ed; }
 .status-rejected { color: #aa4a4a; background: #fcecec; }
 .status-withdrawn { color: #77738b; background: #efeff2; }
