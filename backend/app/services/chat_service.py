@@ -1,3 +1,4 @@
+import logging
 import uuid
 from typing import Optional
 from fastapi import HTTPException, status
@@ -8,6 +9,8 @@ from sqlalchemy.orm import Session
 from app.config import GEMINI_API_KEY, GEMINI_MODEL
 from app.models.chat_messages import ChatMessage
 from app.models.user import User
+
+logger = logging.getLogger(__name__)
 
 # Giới hạn số tin gần nhất gửi cho AI để giữ câu trả lời bám sát hội thoại.
 HISTORY_CONTEXT_LIMIT = 20
@@ -144,6 +147,7 @@ def send_chat_message(
                 detail="AI chưa tạo được câu trả lời. Vui lòng thử lại.",
             )
     except errors.APIError as exc:
+        logger.error("Gemini APIError in chat_service (model=%s): %s", GEMINI_MODEL, exc)
         # Không đưa thông tin lỗi từ nhà cung cấp ra ngoài API.
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,
