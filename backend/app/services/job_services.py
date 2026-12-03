@@ -2,7 +2,7 @@ from datetime import date, datetime
 from typing import Optional
 
 from fastapi import HTTPException, status
-from sqlalchemy.orm import Session, joinedload
+from sqlalchemy.orm import Session, joinedload, selectinload
 from math import ceil
 from datetime import date
 from app.models.job import Job, JobStatus, JobType
@@ -76,7 +76,11 @@ def get_my_jobs(
     ensure_employer(employer)
 
     # Tạo truy vấn lấy các tin thuộc nhà tuyển dụng hiện tại
-    query = db.query(Job).filter(Job.employer_id == employer.id)
+    query = (
+        db.query(Job)
+        .options(selectinload(Job.applications))
+        .filter(Job.employer_id == employer.id)
+    )
 
     # Nếu người dùng có truyền trạng thái cần lọc
     if status:

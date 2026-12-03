@@ -69,3 +69,7 @@ class Job(Base):
         if self.employer and self.employer.employer_profile:
             return self.employer.employer_profile.company_name
         return None
+
+    @property
+    def candidate_count(self) -> int:
+        return len(self.applications) if self.applications else 0

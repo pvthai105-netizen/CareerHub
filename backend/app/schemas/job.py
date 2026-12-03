@@ -45,6 +45,7 @@ class JobBaseSchema(BaseModel):
     status: JobStatus
     employer_id: int
     company_name: Optional[str] = None
+    candidate_count: int = 0
     created_at: datetime
     updated_at: datetime
 
