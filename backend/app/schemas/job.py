@@ -44,6 +44,7 @@ class JobBaseSchema(BaseModel):
     deadline: date
     status: JobStatus
     employer_id: int
+    company_name: Optional[str] = None
     created_at: datetime
     updated_at: datetime
 

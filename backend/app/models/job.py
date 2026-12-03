@@ -1,5 +1,6 @@
 import enum
 from datetime import datetime
+from typing import Optional
 
 from sqlalchemy import Column, Integer, String, Text, Date, DateTime, DECIMAL, ForeignKey, Index
 from app.database import Base
@@ -62,3 +63,9 @@ class Job(Base):
         back_populates="job", 
         cascade="all, delete-orphan"
     )
+
+    @property
+    def company_name(self) -> Optional[str]:
+        if self.employer and self.employer.employer_profile:
+            return self.employer.employer_profile.company_name
+        return None
