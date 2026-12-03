@@ -66,9 +66,15 @@ class Job(Base):
 
     @property
     def company_name(self) -> Optional[str]:
+        if hasattr(self, "_company_name"):
+            return self._company_name
         if self.employer and self.employer.employer_profile:
             return self.employer.employer_profile.company_name
         return None
+
+    @company_name.setter
+    def company_name(self, value: Optional[str]) -> None:
+        self._company_name = value
 
     @property
     def candidate_count(self) -> int:
