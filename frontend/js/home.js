@@ -123,12 +123,11 @@ function convertJob(item) {
     // Nếu không có dữ liệu thì sử dụng chuỗi rỗng.
     title: item.title || "",
 
-    // Lấy ID nhà tuyển dụng.
-    // Nếu có ID thì tạo tên dạng Employer #1.
-    // Nếu không có thì để trống.
-    company: item.employer_id
-      ? `Employer #${item.employer_id}`
-      : "",
+    // Ưu tiên hiển thị tên công ty thật từ hồ sơ nhà tuyển dụng;
+    // chỉ fallback sang Employer #id nếu chưa có hồ sơ công ty.
+    company: item.company_name
+      ? item.company_name
+      : (item.employer_id ? `Employer #${item.employer_id}` : ""),
 
     // Lấy lĩnh vực tuyển dụng.
     field: item.industry || "",

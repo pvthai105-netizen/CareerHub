@@ -2,7 +2,7 @@ from datetime import date, datetime
 from typing import Optional
 
 from fastapi import HTTPException, status
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload, selectinload
 from math import ceil
 from datetime import date
 from app.models.job import Job, JobStatus, JobType
@@ -76,7 +76,11 @@ def get_my_jobs(
     ensure_employer(employer)
 
     # Tạo truy vấn lấy các tin thuộc nhà tuyển dụng hiện tại
-    query = db.query(Job).filter(Job.employer_id == employer.id)
+    query = (
+        db.query(Job)
+        .options(selectinload(Job.applications))
+        .filter(Job.employer_id == employer.id)
+    )
 
     # Nếu người dùng có truyền trạng thái cần lọc
     if status:
@@ -313,9 +317,13 @@ def get_public_jobs(
         )
 
     # Khởi tạo truy vấn danh sách tin tuyển dụng công khai
-    query = db.query(Job).filter(
-        Job.status == JobStatus.ACTIVE.value,  # Chỉ lấy tin đang hoạt động
-        Job.deadline >= date.today(),          # Chỉ lấy tin chưa hết hạn
+    query = (
+        db.query(Job)
+        .options(joinedload(Job.employer).joinedload(User.employer_profile))
+        .filter(
+            Job.status == JobStatus.ACTIVE.value,  # Chỉ lấy tin đang hoạt động
+            Job.deadline >= date.today(),          # Chỉ lấy tin chưa hết hạn
+        )
     )
 
     # Nếu người dùng nhập từ khóa tìm kiếm
